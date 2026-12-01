@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-Ultra Mahlgrad-Konverter</title>
+<meta name="description" content="Rechnet die Mahlgrad-Startwerte aus dem Filter-Adventskalender 2026 von 19grams in Klicks der Handmühle 1Zpresso K-Ultra um.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%239e2238' stroke-width='3'/%3E%3Cline x1='16' y1='16' x2='16' y2='3' stroke='%239e2238' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%239e2238'/%3E%3C/svg%3E">
+<style>
+/* Schrift: IBM Plex Sans und Mono, Originaldateien von IBM, liegen lokal im Ordner fonts (SIL Open Font License 1.1) */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexMono-SemiBold.woff2") format("woff2"); }
+
+/* Layout: Telefon zuerst, eine Spalte. Oben Eingabe, darunter das dunkle Ablesefeld mit Einstellring.
+   Ab Tabletbreite rechts daneben Eichung und Dosis. Farbwelt: gebürsteter Stahl, Kaffeekirsche. */
+:root {
+  color-scheme: light;
+  --bg: #e8eceb;
+  --surface: #f5f7f6;
+  --ink: #172022;
+  --muted: #536367;
+  --line: #c3cdcc;
+  --accent: #9e2238;
+  --accent-ink: #ffffff;
+  --accent-soft: #f2dce0;
+  --panel: #1c272a;
+  --panel-ink: #eef3f2;
+  --panel-muted: #9db0b2;
+  --panel-line: #3b4b4f;
+  --panel-accent: #ff7d8e;
+  --panel-band: rgba(255, 125, 142, 0.34);
+  --warn: #7f5200;
+  --warn-soft: #f5e9cf;
+  --ok: #2c6b4f;
+  --focus: #1b6f8c;
+  --overlay: #1c272a;
+
+  --font-text: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-zahl: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --r-klein: 6px;
+  --r-gross: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1415;
+    --surface: #172022;
+    --ink: #e3eae9;
+    --muted: #93a3a5;
+    --line: #2c393c;
+    --accent: #e0596e;
+    --accent-ink: #1a0b0e;
+    --accent-soft: #3a1f25;
+    --panel: #1b272a;
+    --panel-ink: #f1f5f4;
+    --panel-muted: #93a6a9;
+    --panel-line: #36494d;
+    --panel-accent: #ff7d8e;
+    --panel-band: rgba(255, 125, 142, 0.30);
+    --warn: #e8b85a;
+    --warn-soft: #2d2615;
+    --ok: #6cc69c;
+    --focus: #6cc3de;
+    --overlay: #070a0b;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; }
+.seite {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 40px;
+  display: grid;
+  gap: 22px;
+}
+.zahl, input, .gross { font-variant-numeric: tabular-nums; }
+
+/* Kopf */
+.kopf { display: grid; gap: 2px; }
+.kopf .marke {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--accent);
+}
+.kopf h1 { margin: 0; font-size: 1.45rem; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.kopf p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Werkzeug: Eingabe plus Ablesefeld */
+.werkzeug { display: grid; gap: 14px; min-width: 0; }
+.eingabe { display: grid; gap: 12px; }
+.feld { display: grid; gap: 5px; min-width: 0; }
+.feld > label, .feld > .label {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+.auswahl { position: relative; }
+.auswahl::after {
+  content: ""; position: absolute; right: 16px; top: 50%;
+  width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg); pointer-events: none;
+}
+select, input[type="text"] {
+  width: 100%; min-height: 50px;
+  font: inherit; font-size: 1.06rem; color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: var(--r-klein);
+  padding: 10px 12px;
+}
+select { appearance: none; -webkit-appearance: none; padding-right: 42px; }
+.stepper { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; align-items: stretch; }
+.stepper .wertbox { position: relative; min-width: 0; }
+.stepper input {
+  font-family: var(--font-zahl); font-size: 1.5rem; font-weight: 600;
+  text-align: center; padding-right: 58px; padding-left: 58px;
+}
+.stepper .einheit {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 0.85rem; color: var(--muted); pointer-events: none;
+}
+button {
+  font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-klein);
+  min-height: 48px; padding: 8px 12px; touch-action: manipulation;
+}
+button:hover { border-color: var(--muted); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: default; transform: none; }
+.stepper button { font-family: var(--font-zahl); font-size: 1.6rem; line-height: 1; padding: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+select:focus-visible, input:focus-visible { outline-offset: 0; }
+
+.hinweis {
+  margin: 0; font-size: 0.88rem; line-height: 1.4;
+  padding: 8px 10px; border-radius: var(--r-klein);
+  background: var(--warn-soft); color: var(--ink);
+  border-left: 3px solid var(--warn);
+}
+.hinweis.ruhig { background: transparent; border-left-color: var(--line); color: var(--muted); }
+
+/* Ablesefeld */
+.ablese {
+  background: var(--panel); color: var(--panel-ink);
+  border-radius: var(--r-gross);
+  padding: 16px 16px 14px;
+  display: grid; gap: 10px;
+}
+.ablese-kopf {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+}
+.ablese .eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--panel-muted);
+}
+.gross {
+  font-family: var(--font-zahl); font-weight: 600;
+  font-size: clamp(3.4rem, 17vw, 6.5rem); line-height: 0.95; letter-spacing: -0.02em;
+  color: var(--panel-ink);
+}
+.leer-text { font-size: 1rem; color: var(--panel-muted); padding-block: 18px; }
+.klicks { font-family: var(--font-zahl); font-size: 0.85rem; color: var(--panel-muted); margin-top: 4px; }
+.ring { width: clamp(118px, 34vw, 168px); height: auto; display: block; }
+.ring .rand { fill: none; stroke: var(--panel-line); stroke-width: 1.5; }
+.ring .knopf { fill: var(--panel-line); }
+.ring .strich { stroke: var(--panel-muted); stroke-width: 1; }
+.ring .strich.haupt { stroke: var(--panel-ink); stroke-width: 2; }
+.ring .ziffer { fill: var(--panel-ink); font-family: var(--font-zahl); font-size: 15px; font-weight: 600; }
+.ring .band { fill: none; stroke: var(--panel-band); stroke-width: 12; }
+.ring .nadel { stroke: var(--panel-accent); stroke-width: 3.5; stroke-linecap: round; }
+.ring .nadelspitze { fill: var(--panel-accent); }
+.ring .umdr { fill: var(--panel-ink); font-family: var(--font-text); font-size: 11px; font-weight: 600; }
+.ring #zeiger { transform-box: view-box; transform-origin: 100px 100px; transition: transform 0.35s ease-out; }
+
+.klartext { margin: 0; font-size: 1.02rem; font-weight: 500; color: var(--panel-ink); text-wrap: pretty; }
+.ablese-fuss {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  font-size: 0.88rem; color: var(--panel-muted);
+  border-top: 1px solid var(--panel-line); padding-top: 9px;
+}
+.ablese-fuss strong { color: var(--panel-ink); font-family: var(--font-zahl); font-weight: 600; }
+.korr-chip {
+  display: inline-block; font-size: 0.84rem; padding: 3px 9px; border-radius: 99px;
+  border: 1px solid var(--panel-accent); color: var(--panel-ink);
+}
+.korr-chip .zahl { font-family: var(--font-zahl); }
+
+/* Seitenblöcke: Eichung, Dosis */
+.neben { display: grid; gap: 26px; min-width: 0; align-content: start; }
+.block { display: grid; gap: 12px; min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
+.block h2 { margin: 0; font-size: 1.1rem; font-weight: 600; text-wrap: balance; }
+.block > p { margin: 0; font-size: 0.93rem; color: var(--muted); max-width: 62ch; }
+
+.zeitskala { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 3px; font-size: 0.8rem; }
+.zeitskala > div { padding: 7px 8px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 1px; }
+.zeitskala > div:first-child { border-radius: var(--r-klein) 0 0 var(--r-klein); }
+.zeitskala > div:last-child { border-radius: 0 var(--r-klein) var(--r-klein) 0; }
+.zeitskala .z { font-family: var(--font-zahl); font-weight: 600; color: var(--ink); }
+.zeitskala .t { color: var(--muted); }
+.zeitskala .mitte { border-color: var(--ok); }
+.zeitskala .mitte .t { color: var(--ok); font-weight: 600; }
+
+.eich-tasten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.eich-tasten button { font-size: 0.86rem; line-height: 1.2; padding: 6px 4px; }
+.eich-tasten .fein { border-color: var(--line); }
+.eich-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.eich-wert { font-size: 1rem; }
+.eich-wert .zahl { font-family: var(--font-zahl); font-weight: 600; }
+.zuruecksetzen { min-height: 40px; font-size: 0.88rem; }
+.zuruecksetzen.frage { background: var(--accent-soft); border-color: var(--accent); }
+.status { display: flex; gap: 8px; align-items: baseline; margin: 0; font-size: 0.84rem; color: var(--muted); }
+.status .punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; transform: translateY(-1px); }
+.status[data-zustand="gespeichert"] .punkt { background: var(--ok); }
+.status[data-zustand="unmoeglich"] .punkt { background: var(--warn); }
+
+.dosis-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dosis-felder .feld.breit { grid-column: 1 / -1; }
+.dosis-felder input { font-family: var(--font-zahl); font-size: 1.15rem; }
+.meine-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+.meine-zeile button { font-family: var(--font-zahl); min-width: 56px; }
+.meine-zeile button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dosis-ergebnis {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
+  padding: 10px 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-klein);
+}
+.dosis-ergebnis .wasser { font-family: var(--font-zahl); font-size: 1.6rem; font-weight: 600; }
+.dosis-ergebnis .klein { font-size: 0.88rem; color: var(--muted); }
+.dosis-ergebnis .klein .zahl { font-family: var(--font-zahl); color: var(--ink); }
+
+/* Hinweise */
+.hinweise { border-top: 1px solid var(--line); padding-top: 4px; }
+.hinweise summary {
+  cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-weight: 600; font-size: 0.98rem;
+}
+.hinweise ul { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 10px; max-width: 68ch; font-size: 0.93rem; }
+.hinweise li strong { font-weight: 600; }
+.quelle { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+/* Fuß der Seite */
+.fuss {
+  display: grid; gap: 6px;
+  border-top: 1px solid var(--line); padding-top: 12px;
+  font-size: 0.82rem; line-height: 1.5; color: var(--muted);
+}
+.fuss p { margin: 0; max-width: 72ch; }
+.fuss a { color: var(--accent); text-underline-offset: 2px; }
+.fuss a:hover { text-decoration-thickness: 2px; }
+.fuss .rechtliches { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.fuss .rechtliches a { display: inline-block; padding-block: 6px; }
+
+/* Impressum, Datenschutz, Nutzungsbedingungen: per CSS :target ein- und ausgeblendetes Overlay, ohne JavaScript */
+.legal-view { display: none; }
+.legal-view:target {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: var(--overlay);
+  padding: max(36px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(36px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.legal-view:focus { outline: none; }
+.legal-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-gross);
+  padding: 24px 22px 26px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.legal-inner h2 { margin: 0 0 14px; font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.legal-inner h3 { margin: 18px 0 4px; font-size: 1rem; font-weight: 600; color: var(--accent); }
+.legal-inner p { margin: 0 0 10px; line-height: 1.6; font-size: 0.95rem; }
+.legal-inner a { color: var(--accent); text-underline-offset: 2px; }
+.legal-note { font-size: 0.82rem; color: var(--muted); }
+.legal-back {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-back:hover { text-decoration: underline; }
+
+@media (min-width: 52rem) {
+  .seite { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 40px; padding-block: 28px 48px; }
+  .kopf, .hinweise, .quelle, .fuss { grid-column: 1 / -1; }
+  .kopf h1 { font-size: 1.8rem; }
+  .legal-inner { padding: 28px 32px 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring #zeiger { transition: none; }
+  button:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="seite">
+  <header class="kopf">
+    <span class="marke">1Zpresso K-Ultra</span>
+    <h1>Mahlgrad-Konverter</h1>
+    <p>Wert von der 19grams-Türchenseite eintippen, Einstellung ablesen.</p>
+  </header>
+
+  <main class="werkzeug" aria-label="Umrechnung">
+    <form class="eingabe" id="eingabe-form" novalidate>
+      <div class="feld">
+        <label for="muehle">Referenzmühle bei 19grams</label>
+        <div class="auswahl">
+          <select id="muehle" name="muehle"></select>
+        </div>
+      </div>
+      <div class="feld">
+        <label for="wert">Wert bei 19grams</label>
+        <div class="stepper">
+          <button type="button" id="wert-minus" aria-label="Wert verringern">−</button>
+          <div class="wertbox">
+            <input type="text" id="wert" name="wert" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="eingabe-hinweise">
+            <span class="einheit" id="wert-einheit"></span>
+          </div>
+          <button type="button" id="wert-plus" aria-label="Wert erhöhen">+</button>
+        </div>
+      </div>
+      <div id="eingabe-hinweise" class="feld" aria-live="polite">
+        <p class="hinweis ruhig" id="hinweis-leer" hidden></p>
+        <p class="hinweis" id="hinweis-bereich" hidden></p>
+        <p class="hinweis ruhig" id="hinweis-grob" hidden></p>
+      </div>
+    </form>
+
+    <section class="ablese" aria-labelledby="ablese-titel">
+      <div class="ablese-kopf">
+        <div>
+          <div class="eyebrow" id="ablese-titel">Stell deine K-Ultra auf</div>
+          <div id="ergebnis-voll">
+            <div class="gross" id="ergebnis-notation" aria-live="polite">7.8</div>
+            <div class="klicks"><span id="ergebnis-klicks">78</span> Klicks ab Nullpunkt</div>
+          </div>
+          <div class="leer-text" id="ergebnis-leer" hidden>Noch kein Wert</div>
+        </div>
+        <svg class="ring" id="ring" viewBox="0 0 200 200" role="img" aria-label="Einstellring der K-Ultra">
+          <circle class="rand" cx="100" cy="100" r="97"></circle>
+          <circle class="band" id="ring-band" cx="100" cy="100" r="84" pathLength="100" transform="rotate(-90 100 100)"></circle>
+          <g id="ring-striche"></g>
+          <g id="ring-ziffern"></g>
+          <circle class="knopf" cx="100" cy="100" r="34"></circle>
+          <text class="umdr" id="ring-umdr" x="100" y="96" text-anchor="middle" hidden>
+            <tspan x="100" dy="0" id="ring-umdr-zahl">+1</tspan>
+            <tspan x="100" dy="14" id="ring-umdr-wort">Umdrehung</tspan>
+          </text>
+          <g id="zeiger">
+            <line class="nadel" x1="100" y1="44" x2="100" y2="2"></line>
+            <path class="nadelspitze" d="M93 2 L107 2 L100 13 Z"></path>
+          </g>
+        </svg>
+      </div>
+      <p class="klartext" id="ergebnis-klartext">Ring auf 7, dann 8 Klicks weiter</p>
+      <div class="ablese-fuss" id="ergebnis-fuss">
+        <span>Bereich <strong id="ergebnis-bereich">7.2 bis 8.4</strong></span>
+        <span class="korr-chip" id="ergebnis-korr" hidden>Umrechnung <span class="zahl" id="ergebnis-basis">7.8</span>, deine Korrektur <span class="zahl" id="ergebnis-korr-wert">+3</span></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="neben">
+    <section class="block" aria-labelledby="eich-titel">
+      <h2 id="eich-titel">Nach dem Brühen</h2>
+      <p>Zielzeit sind 2:30 bis 3:15 Minuten, bis der Kaffee ganz durchgelaufen ist. Lief er schneller durch, mahl feiner. Brauchte er länger, mahl gröber. Im Fenster: so lassen.</p>
+      <div class="zeitskala" aria-hidden="true">
+        <div><span class="z">unter 2:30</span><span class="t">feiner</span></div>
+        <div class="mitte"><span class="z">2:30 bis 3:15</span><span class="t">so lassen</span></div>
+        <div><span class="z">über 3:15</span><span class="t">gröber</span></div>
+      </div>
+      <div class="eich-tasten">
+        <button type="button" id="korr-fein3" class="fein">3 Klicks feiner</button>
+        <button type="button" id="korr-fein1" class="fein">1 Klick feiner</button>
+        <button type="button" id="korr-grob1">1 Klick gröber</button>
+        <button type="button" id="korr-grob3">3 Klicks gröber</button>
+      </div>
+      <div class="eich-zeile">
+        <div class="eich-wert" aria-live="polite">Deine Korrektur: <span class="zahl" id="korr-anzeige">keine</span></div>
+        <button type="button" class="zuruecksetzen" id="korr-reset">Zurücksetzen</button>
+      </div>
+      <p class="status" id="speicher-status" aria-live="polite"><span class="punkt" aria-hidden="true"></span><span id="speicher-text"></span></p>
+      <p class="hinweis ruhig">Die Korrektur wird nur in diesem Browser gespeichert. Auf einem zweiten Gerät trägst du sie einmal nach.</p>
+    </section>
+
+    <section class="block" aria-labelledby="dosis-titel">
+      <h2 id="dosis-titel">Dosis anpassen</h2>
+      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite.</p>
+      <div class="dosis-felder">
+        <div class="feld">
+          <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
+          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="16">
+        </div>
+        <div class="feld">
+          <label for="dosis-wasser">Wasser laut Rezept (g)</label>
+          <input type="text" id="dosis-wasser" inputmode="decimal" autocomplete="off" value="240">
+        </div>
+        <div class="feld breit">
+          <label for="dosis-meine">Meine Kaffeemenge (g)</label>
+          <div class="meine-zeile">
+            <input type="text" id="dosis-meine" inputmode="decimal" autocomplete="off" value="16">
+            <button type="button" id="dosis-16" data-gramm="16" aria-pressed="true">16</button>
+            <button type="button" id="dosis-19" data-gramm="19" aria-pressed="false">19</button>
+          </div>
+        </div>
+      </div>
+      <div class="dosis-ergebnis" aria-live="polite">
+        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">240 g</span></span>
+        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 15,0</span></span>
+      </div>
+    </section>
+  </div>
+
+  <details class="hinweise" id="hinweise">
+    <summary>Hinweise zur Umrechnung</summary>
+    <ul>
+      <li><strong>Startwert, kein Gesetz.</strong> Jede Mühle mahlt etwas anders, die Uhr hat das letzte Wort.</li>
+      <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Praxisfaktor 3,3 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen streuen um etwa 5 Klicks, deshalb der Bereich.</li>
+      <li><strong>Nullpunkt.</strong> Null ist die Stelle, an der die Kurbel beim Zudrehen Widerstand bekommt, nicht ganz fest zugedreht. Prüf einmal, ob der Zeiger dort auf 0 steht. Eine Abweichung fängt die Korrektur auf.</li>
+      <li><strong>Üblicher Filterbereich</strong> der K-Ultra: etwa 7 bis 9. Höhere Zahl heißt gröber.</li>
+      <li><strong>So liest du den Wert bei 19grams ab.</strong> Auf der Türchen-Seite unter „Deine Mühle“ im Auswahlfeld „Comandante C40 mit Red Clix“ wählen, Klickzahl hier eintippen.</li>
+      <li><strong>Schreibweise.</strong> 7.8 ist keine Dezimalzahl. Die Zahl vor dem Punkt ist die Ziffer auf dem Ring, die Zahl dahinter die Klicks danach. Eine Umdrehung hat 100 Klicks.</li>
+    </ul>
+  </details>
+  <p class="quelle">Startwerte nach dem Filter-Adventskalender 2026 von 19grams. Die Ringgrafik ist schematisch.</p>
+
+  <footer class="fuss" id="fuss">
+    <p>Erstellt von Martin Kurz. Quelltext unter MIT-Lizenz auf <a href="https://github.com/mgkurz/mahlgrad-konverter" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p>Privates Projekt, nicht verbunden mit 19grams, 1Zpresso oder Comandante. Marken- und Produktnamen gehören ihren Inhabern und werden nur beschreibend genannt.</p>
+    <nav class="rechtliches" aria-label="Rechtliches">
+      <a href="#impressum">Impressum</a><span aria-hidden="true">·</span><a href="#datenschutz">Datenschutz</a><span aria-hidden="true">·</span><a href="#nutzung">Nutzungsbedingungen</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- ===================== IMPRESSUM, DATENSCHUTZ, NUTZUNG (CSS :target-Overlay) ===================== -->
+<section class="legal-view" id="impressum" tabindex="-1" aria-labelledby="impressum-titel"><div class="legal-inner">
+  <h2 id="impressum-titel">Impressum</h2>
+  <p>Verantwortlich für Inhalt und Gestaltung dieser Seite:</p>
+  <p>Martin Kurz<br><a href="mailto:martin@kurz.net">martin@kurz.net</a></p>
+  <p><strong>Inhaltlicher Hinweis:</strong> Umrechner für Mahlgrad-Startwerte auf die Handmühle 1Zpresso K-Ultra.</p>
+  <p><strong>Status:</strong> Privates, nicht kommerzielles Projekt. Es besteht keine Verbindung zu den genannten Herstellern und Röstereien.</p>
+  <p><strong>Lizenz:</strong> Der Quelltext steht unter der MIT-Lizenz und liegt öffentlich auf <a href="https://github.com/mgkurz/mahlgrad-konverter" target="_blank" rel="noopener">GitHub</a>.</p>
+  <a class="legal-back" href="#fuss">← Zurück zum Konverter</a>
+</div></section>
+
+<section class="legal-view" id="datenschutz" tabindex="-1" aria-labelledby="datenschutz-titel"><div class="legal-inner">
+  <h2 id="datenschutz-titel">Datenschutz</h2>
+  <h3>Verantwortlicher</h3>
+  <p>Martin Kurz, <a href="mailto:martin@kurz.net">martin@kurz.net</a></p>
+  <h3>Welche Daten verarbeitet diese Seite?</h3>
+  <p>Es gibt keine Cookies, kein Tracking, keine Analyse-Werkzeuge und keine extern nachgeladenen Ressourcen. Die Schrift liegt der Seite lokal bei, beim Laden wird also kein fremder Server kontaktiert. Es gibt keine Anmeldung, und nichts wird an mich oder an Dritte übertragen.</p>
+  <h3>Lokale Speicherung in deinem Browser</h3>
+  <p>Damit du beim nächsten Besuch weitermachen kannst, merkt sich die Seite die gewählte Mühle, den eingegebenen Wert und deine persönliche Korrektur. Diese Angaben liegen ausschließlich im Speicher deines Browsers (localStorage) auf deinem eigenen Gerät und werden nicht übertragen. Die Korrektur setzt du über „Zurücksetzen“ zurück. Alle Angaben entfernst du, indem du die Website-Daten dieser Seite in deinem Browser löschst.</p>
+  <p>Die Speicherung dient nur dieser von dir gewünschten Funktion. Eine Einwilligung ist dafür nicht erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+  <h3>Hosting</h3>
+  <p>Die Seite wird über GitHub Pages bereitgestellt (GitHub Inc., ein US-Anbieter). Beim Aufruf wird technisch bedingt deine IP-Adresse an den Hoster übertragen, damit die Seite ausgeliefert werden kann. Darüber hinaus werden keine Daten erhoben oder weitergegeben.</p>
+  <h3>Externe Links</h3>
+  <p>Die Seite enthält anklickbare Links zu GitHub und zu Lizenzseiten. Sie werden erst beim Anklicken aufgerufen, nicht beim Laden der Seite. Beim Öffnen gelten die Datenschutzbestimmungen der jeweiligen Anbieter.</p>
+  <h3>Deine Rechte</h3>
+  <p>Dir stehen die Rechte auf Auskunft, Berichtigung und Löschung sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu. In Hessen ist das der Hessische Beauftragte für Datenschutz und Informationsfreiheit.</p>
+  <p class="legal-note">Dies ist eine fachliche Orientierung, kein anwaltlicher Rat.</p>
+  <a class="legal-back" href="#fuss">← Zurück zum Konverter</a>
+</div></section>
+
+<section class="legal-view" id="nutzung" tabindex="-1" aria-labelledby="nutzung-titel"><div class="legal-inner">
+  <h2 id="nutzung-titel">Nutzungsbedingungen</h2>
+  <h3>Lizenz</h3>
+  <p>Der von mir, Martin Kurz, geschriebene Quelltext (HTML, CSS, JavaScript) und die Texte dieser Seite stehen unter der MIT-Lizenz. Du darfst sie nutzen, verändern und weitergeben, auch kommerziell. Bedingung ist, dass der Copyright-Vermerk und der Lizenztext erhalten bleiben. Den vollständigen Lizenztext findest du im Repository: <a href="https://github.com/mgkurz/mahlgrad-konverter/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
+  <h3>Fremdinhalte</h3>
+  <p>Die mitgelieferte Schrift IBM Plex (Sans und Mono) stammt von IBM und steht unter der <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Der Lizenztext liegt im Repository unter <a href="fonts/LICENSE.txt">fonts/LICENSE.txt</a>. Die Schrift ist nicht von der MIT-Lizenz erfasst.</p>
+  <h3>Marken</h3>
+  <p>19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza und Hario sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur beschreibend genannt, um die Mühlen und die Herkunft der Startwerte zu bezeichnen. Es besteht keine Verbindung zu den Inhabern, Logos werden nicht verwendet.</p>
+  <h3>Herkunft der Werte</h3>
+  <p>Die Mühlenparameter sind aus den öffentlich genannten Startwerten des Filter-Adventskalenders 2026 von 19grams abgeleitet, der Umrechnungsfaktor aus frei zugänglichen Praxistabellen. Beides sind Erfahrungswerte, keine Herstellerangaben.</p>
+  <h3>Charakter der Ergebnisse</h3>
+  <p>Das Ergebnis ist ein Startwert, kein verbindlicher Wert. Jede Mühle mahlt etwas anders, die Brühzeit hat das letzte Wort.</p>
+  <p class="legal-note">Die Seite wird ohne Gewähr bereitgestellt. Eine Haftung für Aktualität, Richtigkeit und Vollständigkeit der Angaben und der Umrechnung ist ausgeschlossen.</p>
+  <a class="legal-back" href="#fuss">← Zurück zum Konverter</a>
+</div></section>
+
+<script>
+"use strict";
+// ===== REIN-START (reine Rechenfunktionen, ohne DOM) =====
+const MUEHLEN = {
+  redclix: { name: "Comandante Red Clix (empfohlen)", anker: 48, faktor: 1, schritt: 1, min: 40, max: 64, einheit: "Klicks", beispiel: 47 },
+  c40:     { name: "Comandante C40 MK4", anker: 24, faktor: 0.5, schritt: 1, min: 20, max: 32, einheit: "Klicks", beispiel: 24 },
+  vs3:     { name: "Varia VS3 (Gen 2)", anker: 10.5, faktor: 0.2679, schritt: 0.1, min: 9, max: 14, einheit: "", beispiel: 10.2 },
+  encore:  { name: "Baratza Encore ESP", anker: 25, faktor: 0.2143, schritt: 1, min: 21, max: 40, einheit: "Stufe", beispiel: 25 },
+  hario:   { name: "Hario Mini-Slim+", anker: 12, faktor: 0.2143, schritt: 1, min: 10, max: 15, einheit: "Klicks", beispiel: 12 }
+};
+
+// Text mit Komma oder Punkt lesen. Unlesbar oder leer: null.
+function zahlLesen(text) {
+  if (typeof text !== "string") return null;
+  const s = text.trim().replace(",", ".");
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+// Rundung gegen Gleitkomma-Rauschen absichern (77.55000000001 und 77.5499999999 gleich behandeln)
+function runde(x) { return Math.round(Number(x.toFixed(9))); }
+function tageszahl(m, wert) { return 7 + (wert - m.anker) / m.faktor; }
+function comandanteAequivalent(M) { return 24 + 0.5 * (M - 7); }
+function kBasis(m, wert) { return runde(3.3 * comandanteAequivalent(tageszahl(m, wert))); }
+function streuband(m) { return runde(5 + 3.3 * 0.5 * (0.5 * m.schritt / m.faktor)); }
+function imFilterbereich(m, wert) { return wert >= m.min - 1e-9 && wert <= m.max + 1e-9; }
+function umrechnen(schluessel, wert, korrektur) {
+  const m = MUEHLEN[schluessel];
+  const basisRoh = kBasis(m, wert);
+  const basis = Math.max(0, basisRoh);
+  const k = Math.max(0, basisRoh + korrektur);
+  const band = streuband(m);
+  return { basis: basis, k: k, band: band, von: Math.max(0, k - band), bis: k + band, imBereich: imFilterbereich(m, wert) };
+}
+function notation(n) { return Math.floor(n / 10) + "." + (n % 10); }
+function klartext(n) {
+  const umdrehungen = Math.floor(n / 100);
+  const rest = n % 100;
+  const ziffer = Math.floor(rest / 10);
+  const klicks = rest % 10;
+  const ring = klicks === 0
+    ? "Ring genau auf " + ziffer
+    : "Ring auf " + ziffer + ", dann " + klicks + (klicks === 1 ? " Klick" : " Klicks") + " weiter";
+  if (umdrehungen === 0) return ring;
+  const vorn = umdrehungen === 1 ? "Eine volle Umdrehung" : umdrehungen === 2 ? "Zwei volle Umdrehungen" : umdrehungen + " volle Umdrehungen";
+  return vorn + ", dann " + ring;
+}
+function dezimalDe(x, stellen) { return x.toFixed(stellen).replace(".", ","); }
+function wertAnzeigen(m, v) { return m.schritt < 1 ? dezimalDe(v, 1) : String(Math.round(v)); }
+function wertSchritt(m, v, richtung) {
+  const n = Math.round((v + richtung * m.schritt) / m.schritt) * m.schritt;
+  return Math.max(0, Number(n.toFixed(4)));
+}
+function vorzeichen(k) { return k > 0 ? "+" + k : "−" + Math.abs(k); }
+function korrekturText(k) {
+  if (k === 0) return "keine";
+  return vorzeichen(k) + (Math.abs(k) === 1 ? " Klick" : " Klicks");
+}
+function korrekturValidieren(v) { return Number.isInteger(v) ? v : 0; }
+function wasserFuer(kaffee, wasser, meine) { return Math.round(wasser * meine / kaffee); }
+function verhaeltnis(kaffee, wasser) { return "1 : " + dezimalDe(wasser / kaffee, 1); }
+function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); }
+// ===== REIN-ENDE =====
+
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  const SPEICHER_SCHLUESSEL = "kultra-mahlgrad-v1";
+
+  const zustand = { muehle: "redclix", korrektur: 0 };
+
+  // ---------- Speicher im Browser: Mühle, Wert und Korrektur (nur localStorage, nur dieses Gerät) ----------
+  const TEXTE = {
+    gespeichert: "Auf diesem Gerät gespeichert",
+    unmoeglich: "Speichern nicht möglich. Die Korrektur gilt, bis du die Seite schließt."
+  };
+  function status(z) {
+    $("speicher-status").setAttribute("data-zustand", z);
+    $("speicher-text").textContent = TEXTE[z];
+  }
+  // Gespeicherten Stand lesen. Unlesbar oder nicht vorhanden: null.
+  function merkenLesen() {
+    try {
+      const roh = localStorage.getItem(SPEICHER_SCHLUESSEL);
+      if (!roh) return null;
+      const d = JSON.parse(roh);
+      if (d && typeof d === "object") return d;
+    } catch (e) {}
+    return null;
+  }
+  // Ganzen Stand schreiben. Rückgabe: true, wenn es geklappt hat.
+  function merkenSchreiben() {
+    let ok = false;
+    try {
+      localStorage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify({
+        muehle: zustand.muehle, wert: $("wert").value, korrektur: zustand.korrektur
+      }));
+      ok = true;
+    } catch (e) {}
+    status(ok ? "gespeichert" : "unmoeglich");
+    return ok;
+  }
+  // Beim Start prüfen, ob der Browser überhaupt speichern lässt (privater Modus, gesperrte Website-Daten).
+  function speicherVerfuegbar() {
+    try {
+      const probe = SPEICHER_SCHLUESSEL + "-probe";
+      localStorage.setItem(probe, "1");
+      localStorage.removeItem(probe);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- Einstellring aufbauen ----------
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function ringAufbauen() {
+    const striche = $("ring-striche");
+    const ziffern = $("ring-ziffern");
+    for (let i = 0; i < 100; i++) {
+      const w = i * 3.6 * Math.PI / 180;
+      const haupt = i % 10 === 0;
+      const r1 = haupt ? 76 : 80, r2 = 90;
+      const l = document.createElementNS(SVGNS, "line");
+      l.setAttribute("x1", (100 + r1 * Math.sin(w)).toFixed(2));
+      l.setAttribute("y1", (100 - r1 * Math.cos(w)).toFixed(2));
+      l.setAttribute("x2", (100 + r2 * Math.sin(w)).toFixed(2));
+      l.setAttribute("y2", (100 - r2 * Math.cos(w)).toFixed(2));
+      l.setAttribute("class", haupt ? "strich haupt" : "strich");
+      striche.appendChild(l);
+      if (haupt) {
+        const t = document.createElementNS(SVGNS, "text");
+        t.setAttribute("x", (100 + 61 * Math.sin(w)).toFixed(2));
+        t.setAttribute("y", (100 - 61 * Math.cos(w) + 5).toFixed(2));
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("class", "ziffer");
+        t.textContent = String(i / 10);
+        ziffern.appendChild(t);
+      }
+    }
+  }
+  let zeigerWinkel = null;
+  function ringZeigen(k, von, bis) {
+    const zeiger = $("zeiger"), band = $("ring-band"), umdr = $("ring-umdr");
+    if (k === null) {
+      zeiger.style.visibility = "hidden";
+      band.style.visibility = "hidden";
+      umdr.setAttribute("hidden", "");
+      $("ring").setAttribute("aria-label", "Einstellring der K-Ultra, noch kein Wert");
+      return;
+    }
+    zeiger.style.visibility = "visible";
+    band.style.visibility = "visible";
+    const ziel = (k % 100) * 3.6;
+    if (zeigerWinkel === null) zeigerWinkel = ziel;
+    else {
+      const alt = ((zeigerWinkel % 360) + 360) % 360;
+      const delta = ((ziel - alt) % 360 + 540) % 360 - 180;
+      zeigerWinkel += delta;
+    }
+    zeiger.style.transform = "rotate(" + zeigerWinkel.toFixed(2) + "deg)";
+    const laenge = Math.min(100, bis - von);
+    band.setAttribute("stroke-dasharray", laenge + " " + (100 - laenge));
+    band.setAttribute("stroke-dashoffset", String(-(von % 100)));
+    const u = Math.floor(k / 100);
+    umdr.toggleAttribute("hidden", u === 0);
+    if (u > 0) {
+      $("ring-umdr-zahl").textContent = "+" + u;
+      $("ring-umdr-wort").textContent = u === 1 ? "Umdrehung" : "Umdrehungen";
+    }
+    $("ring").setAttribute("aria-label", "Einstellring der K-Ultra, Zeiger auf " + notation(k) + (u > 0 ? ", plus " + u + (u === 1 ? " Umdrehung" : " Umdrehungen") : ""));
+  }
+
+  // ---------- Ergebnis darstellen ----------
+  function rechnenUndZeigen() {
+    const m = MUEHLEN[zustand.muehle];
+    const wert = zahlLesen($("wert").value);
+    $("wert-einheit").textContent = m.einheit;
+
+    const grob = $("hinweis-grob");
+    if (zustand.muehle === "encore" || zustand.muehle === "hario") {
+      grob.hidden = false;
+      grob.textContent = "Die Skala dieser Mühle ist grob. Eine Stufe entspricht rund " + grobProStufe(m) + " K-Ultra-Klicks. Mit dem Red-Clix-Wert wird es genauer.";
+    } else grob.hidden = true;
+
+    const leer = $("hinweis-leer");
+    const bereich = $("hinweis-bereich");
+    if (wert === null) {
+      leer.hidden = false;
+      leer.textContent = $("wert").value.trim() === ""
+        ? "Gib den Wert ein, den 19grams für diese Mühle nennt, etwa " + wertAnzeigen(m, m.beispiel) + "."
+        : "Diese Eingabe kann ich nicht lesen. Gib nur eine Zahl ein, etwa " + wertAnzeigen(m, m.beispiel) + ".";
+      bereich.hidden = true;
+      $("ergebnis-voll").hidden = true;
+      $("ergebnis-leer").hidden = false;
+      $("ergebnis-klartext").textContent = "Sobald ein Wert dasteht, siehst du hier die Einstellung.";
+      $("ergebnis-fuss").hidden = true;
+      ringZeigen(null);
+      return;
+    }
+    leer.hidden = true;
+    const r = umrechnen(zustand.muehle, wert, zustand.korrektur);
+    if (!r.imBereich) {
+      bereich.hidden = false;
+      const einh = m.einheit ? " " + m.einheit : "";
+      bereich.textContent = "Liegt außerhalb des Filterbereichs, den 19grams für diese Mühle vorsieht. Wert prüfen. Vorgesehen sind " +
+        wertAnzeigen(m, m.min) + " bis " + wertAnzeigen(m, m.max) + einh + ".";
+    } else bereich.hidden = true;
+
+    $("ergebnis-voll").hidden = false;
+    $("ergebnis-leer").hidden = true;
+    $("ergebnis-fuss").hidden = false;
+    $("ergebnis-notation").textContent = notation(r.k);
+    $("ergebnis-klicks").textContent = String(r.k);
+    $("ergebnis-klartext").textContent = klartext(r.k);
+    $("ergebnis-bereich").textContent = notation(r.von) + " bis " + notation(r.bis);
+    const chip = $("ergebnis-korr");
+    if (zustand.korrektur !== 0) {
+      chip.hidden = false;
+      $("ergebnis-basis").textContent = notation(r.basis);
+      $("ergebnis-korr-wert").textContent = vorzeichen(zustand.korrektur);
+    } else chip.hidden = true;
+    ringZeigen(r.k, r.von, r.bis);
+  }
+
+  function korrekturZeigen() {
+    $("korr-anzeige").textContent = korrekturText(zustand.korrektur);
+    $("korr-reset").disabled = zustand.korrektur === 0;
+    resetFrageAbbrechen();
+    rechnenUndZeigen();
+  }
+
+  // ---------- Eingabe ----------
+  function muehlenListe() {
+    const sel = $("muehle");
+    Object.keys(MUEHLEN).forEach(function (k) {
+      const o = document.createElement("option");
+      o.value = k;
+      o.textContent = MUEHLEN[k].name;
+      sel.appendChild(o);
+    });
+  }
+  function schritt(richtung) {
+    const m = MUEHLEN[zustand.muehle];
+    const v = zahlLesen($("wert").value);
+    const neu = v === null ? m.beispiel : wertSchritt(m, v, richtung);
+    $("wert").value = wertAnzeigen(m, neu);
+    rechnenUndZeigen();
+    merkenSchreiben();
+  }
+
+  // ---------- Korrektur ----------
+  function korrekturAendern(delta) {
+    zustand.korrektur += delta;
+    korrekturZeigen();
+    merkenSchreiben();
+  }
+
+  // Zurücksetzen mit Rückfrage als Schritt in der Seite
+  let resetFrageTimer = null;
+  function resetFrageAbbrechen() {
+    const b = $("korr-reset");
+    if (resetFrageTimer) { clearTimeout(resetFrageTimer); resetFrageTimer = null; }
+    b.classList.remove("frage");
+    b.textContent = "Zurücksetzen";
+  }
+  function resetKlick() {
+    const b = $("korr-reset");
+    if (!resetFrageTimer) {
+      b.classList.add("frage");
+      b.textContent = "Wirklich zurücksetzen?";
+      resetFrageTimer = setTimeout(resetFrageAbbrechen, 4000);
+      return;
+    }
+    resetFrageAbbrechen();
+    if (zustand.korrektur === 0) return;
+    zustand.korrektur = 0;
+    korrekturZeigen();
+    merkenSchreiben();
+  }
+
+  // ---------- Dosis ----------
+  function dosisRechnen() {
+    const kaffee = zahlLesen($("dosis-kaffee").value);
+    const wasser = zahlLesen($("dosis-wasser").value);
+    const meine = zahlLesen($("dosis-meine").value);
+    ["16", "19"].forEach(function (g) {
+      $("dosis-" + g).setAttribute("aria-pressed", meine === Number(g) ? "true" : "false");
+    });
+    if (kaffee === null || wasser === null || meine === null || kaffee <= 0) {
+      $("dosis-ergebnis").textContent = "bitte Mengen eintragen";
+      $("dosis-verhaeltnis").textContent = "offen";
+      return;
+    }
+    $("dosis-ergebnis").textContent = wasserFuer(kaffee, wasser, meine) + " g";
+    $("dosis-verhaeltnis").textContent = verhaeltnis(kaffee, wasser);
+  }
+
+  // ---------- Rechtstexte: Escape schließt das offene Overlay (Ergänzung zum Zurück-Link) ----------
+  const RECHTSTEXTE = ["impressum", "datenschutz", "nutzung"];
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    const offen = location.hash.slice(1);
+    if (RECHTSTEXTE.indexOf(offen) < 0) return;
+    location.hash = "fuss";
+    const link = document.querySelector('.rechtliches a[href="#' + offen + '"]');
+    if (link) link.focus();
+  });
+
+  // ---------- Start ----------
+  muehlenListe();
+  ringAufbauen();
+  const gemerkt = merkenLesen();
+  if (gemerkt && typeof gemerkt.muehle === "string" && Object.prototype.hasOwnProperty.call(MUEHLEN, gemerkt.muehle) && typeof gemerkt.wert === "string") {
+    zustand.muehle = gemerkt.muehle;
+    $("wert").value = gemerkt.wert;
+  } else {
+    $("wert").value = wertAnzeigen(MUEHLEN.redclix, MUEHLEN.redclix.beispiel);
+  }
+  // Fehlt die Korrektur oder ist sie keine ganze Zahl, gilt 0.
+  zustand.korrektur = korrekturValidieren(gemerkt ? gemerkt.korrektur : 0);
+  $("muehle").value = zustand.muehle;
+  status(speicherVerfuegbar() ? "gespeichert" : "unmoeglich");
+
+  $("eingabe-form").addEventListener("submit", function (e) { e.preventDefault(); $("wert").blur(); });
+  $("muehle").addEventListener("change", function () {
+    zustand.muehle = $("muehle").value;
+    const m = MUEHLEN[zustand.muehle];
+    $("wert").value = wertAnzeigen(m, m.beispiel);
+    rechnenUndZeigen();
+    merkenSchreiben();
+  });
+  $("wert").addEventListener("input", function () { rechnenUndZeigen(); merkenSchreiben(); });
+  $("wert-minus").addEventListener("click", function () { schritt(-1); });
+  $("wert-plus").addEventListener("click", function () { schritt(1); });
+
+  $("korr-fein3").addEventListener("click", function () { korrekturAendern(-3); });
+  $("korr-fein1").addEventListener("click", function () { korrekturAendern(-1); });
+  $("korr-grob1").addEventListener("click", function () { korrekturAendern(1); });
+  $("korr-grob3").addEventListener("click", function () { korrekturAendern(3); });
+  $("korr-reset").addEventListener("click", resetKlick);
+
+  ["dosis-kaffee", "dosis-wasser", "dosis-meine"].forEach(function (id) { $(id).addEventListener("input", dosisRechnen); });
+  ["16", "19"].forEach(function (g) {
+    $("dosis-" + g).addEventListener("click", function () { $("dosis-meine").value = g; dosisRechnen(); });
+  });
+
+  korrekturZeigen();
+  dosisRechnen();
+})();
+</script>
+
+</body>
+</html>
