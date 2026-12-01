@@ -1,6 +1,6 @@
 # Status
 
-**Wiedereinstieg (01.12.2026):** Nach dem ersten Brühen mit der K-Ultra die Seite gegen die Mühle prüfen (Ringrichtung der Grafik, dunkles Design, Startwert) und bei Bedarf nachbessern.
+**Wiedereinstieg (01.12.2026):** Nach dem ersten Brühen mit der K-Ultra die Seite gegen die Mühle prüfen (Ringrichtung der Grafik, dunkles Design, Startwert, Speichern je Gerät) und bei Bedarf nachbessern. Offen: Rückmeldung nach dem ersten Brühen, Entscheidung zur Postanschrift im Impressum.
 
 ## Stand
 
