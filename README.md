@@ -10,7 +10,7 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 - Die Seite zeigt die K-Ultra-Einstellung in der Schreibweise Zahl.Klick. Beispiel: 7.8 heißt Ring auf 7 plus 8 Klicks, 100 Klicks je Umdrehung. Dazu gibt es einen Streubereich.
 - Passt der eingetippte Wert nicht zur gewählten Mühle, aber zu einer anderen (etwa 24 bei Red Clix statt bei der C40), bietet die Seite das Umstellen an und schwächt das Ergebnis solange ab.
 - Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten.
-- Ein kleiner Dosis-Rechner liefert die passende Wassermenge.
+- Ein kleiner Dosis-Rechner liefert die passende Wassermenge, voreingestellt ist das Grundrezept des Kalenders (16 g auf 255 g).
 - Nur Filter, kein Espresso.
 
 ## Rechenweg
@@ -30,6 +30,8 @@ Die Rechenfunktionen stehen in `index.html` gebündelt zwischen den Markern `REI
 Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Faktor 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds).
 
 Beides sind Erfahrungswerte, keine Herstellerangaben. Der Wert ist ein Startpunkt, kein Gesetz. Wer die eigene Mühle kennt, korrigiert nach dem ersten Brühen.
+
+An einer K-Ultra geprüft (Dezember 2026): Bei Red Clix 46 bis 48 lag die Durchlaufzeit ohne Korrektur bei 2:50 bis 3:00 Minuten. Andere Bereiche der Skala sind noch nicht geprüft.
 
 ## Technik und Datenschutz
 

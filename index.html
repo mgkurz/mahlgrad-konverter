@@ -431,15 +431,15 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 
     <section class="block" aria-labelledby="dosis-titel">
       <h2 id="dosis-titel">Dosis anpassen</h2>
-      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Verhältnis 1 : 16.</p>
+      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Grundrezept des Kalenders, 16 g auf 255 g, rund 1 : 16.</p>
       <div class="dosis-felder">
         <div class="feld">
           <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
-          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="15">
+          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="16">
         </div>
         <div class="feld">
           <label for="dosis-wasser">Wasser laut Rezept (g)</label>
-          <input type="text" id="dosis-wasser" inputmode="decimal" autocomplete="off" value="240">
+          <input type="text" id="dosis-wasser" inputmode="decimal" autocomplete="off" value="255">
         </div>
         <div class="feld breit">
           <label for="dosis-meine">Meine Kaffeemenge (g)</label>
@@ -451,8 +451,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
         </div>
       </div>
       <div class="dosis-ergebnis" aria-live="polite">
-        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">256 g</span></span>
-        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 16,0</span></span>
+        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">255 g</span></span>
+        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 15,9</span></span>
       </div>
     </section>
   </div>
