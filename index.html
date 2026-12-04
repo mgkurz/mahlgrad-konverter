@@ -104,6 +104,8 @@ img { max-width: 100%; }
 }
 .kopf h1 { margin: 0; font-size: 1.45rem; line-height: 1.15; font-weight: 600; text-wrap: balance; }
 .kopf p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.kopf .tuerchen a { display: inline-block; padding-block: 6px; color: var(--accent); text-underline-offset: 2px; }
+.kopf .tuerchen a:hover { text-decoration-thickness: 2px; }
 
 /* Werkzeug: Eingabe plus Ablesefeld */
 .werkzeug { display: grid; gap: 14px; min-width: 0; }
@@ -338,6 +340,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
     <span class="marke">1Zpresso K-Ultra</span>
     <h1>Mahlgrad-Konverter</h1>
     <p>Wert von der 19grams-Türchenseite eintippen, Einstellung ablesen.</p>
+    <p class="tuerchen" id="tuerchen" hidden><a id="tuerchen-link" href="https://19grams.coffee/" target="_blank" rel="noopener noreferrer">Heutiges Türchen bei 19grams öffnen</a></p>
   </header>
 
   <main class="werkzeug" aria-label="Umrechnung">
@@ -502,7 +505,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <h3>Hosting</h3>
   <p>Die Seite wird über GitHub Pages bereitgestellt (GitHub Inc., ein US-Anbieter). Beim Aufruf wird technisch bedingt deine IP-Adresse an den Hoster übertragen, damit die Seite ausgeliefert werden kann. Darüber hinaus werden keine Daten erhoben oder weitergegeben.</p>
   <h3>Externe Links</h3>
-  <p>Die Seite enthält anklickbare Links zu GitHub und zu Lizenzseiten. Sie werden erst beim Anklicken aufgerufen, nicht beim Laden der Seite. Beim Öffnen gelten die Datenschutzbestimmungen der jeweiligen Anbieter.</p>
+  <p>Die Seite enthält anklickbare Links zu GitHub, zu Lizenzseiten und im Dezember 2026 zur Türchenseite von 19grams. Sie werden erst beim Anklicken aufgerufen, nicht beim Laden der Seite. Beim Öffnen gelten die Datenschutzbestimmungen der jeweiligen Anbieter.</p>
   <h3>Deine Rechte</h3>
   <p>Dir stehen die Rechte auf Auskunft, Berichtigung und Löschung sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu. In Hessen ist das der Hessische Beauftragte für Datenschutz und Informationsfreiheit.</p>
   <p class="legal-note">Dies ist eine fachliche Orientierung, kein anwaltlicher Rat.</p>
@@ -594,6 +597,15 @@ function korrekturValidieren(v) { return Number.isInteger(v) ? v : 0; }
 function wasserFuer(kaffee, wasser, meine) { return Math.round(wasser * meine / kaffee); }
 function verhaeltnis(kaffee, wasser) { return "1 : " + dezimalDe(wasser / kaffee, 1); }
 function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); }
+// Adresse der Türchenseite bei 19grams für ein Datum. Nur 1. bis 24. Dezember 2026, sonst null.
+function tuerchenAdresse(datum) {
+  if (datum.getFullYear() !== 2026 || datum.getMonth() !== 11) return null;
+  const tag = datum.getDate();
+  if (tag > 24) return null;
+  // Der 1. Dezember weicht bei 19grams vom Schema ab.
+  if (tag === 1) return "https://19grams.coffee/pages/1-december";
+  return "https://19grams.coffee/pages/advent-calendar-" + tag + "-dezember";
+}
 // ===== REIN-ENDE =====
 
 (function () {
@@ -906,8 +918,19 @@ function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); 
     $("dosis-" + g).addEventListener("click", function () { $("dosis-meine").value = g; dosisRechnen(); });
   });
 
+  // ---------- Link zum heutigen Türchen: nur ein Link, die Seite ruft bei 19grams nichts ab ----------
+  function tuerchenLinkZeigen() {
+    const heute = new Date();
+    const adresse = tuerchenAdresse(heute);
+    if (!adresse) return;
+    $("tuerchen-link").href = adresse;
+    $("tuerchen-link").textContent = "Türchen " + heute.getDate() + " bei 19grams öffnen";
+    $("tuerchen").hidden = false;
+  }
+
   korrekturZeigen();
   dosisRechnen();
+  tuerchenLinkZeigen();
 })();
 </script>
 
