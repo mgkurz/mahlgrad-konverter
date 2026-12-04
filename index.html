@@ -156,6 +156,12 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   border-left: 3px solid var(--warn);
 }
 .hinweis.ruhig { background: transparent; border-left-color: var(--line); color: var(--muted); }
+/* Absicherung: Wert passt zu einer anderen Referenzmühle */
+.vorschlag { display: grid; gap: 8px; }
+.vorschlag[hidden] { display: none; }
+.vorschlag p { margin: 0; }
+.vorschlag-tasten { display: flex; flex-wrap: wrap; gap: 6px; }
+.vorschlag-tasten button { min-height: 44px; font-size: 0.9rem; font-weight: 600; border-color: var(--warn); }
 
 /* Ablesefeld */
 .ablese {
@@ -202,6 +208,12 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   border: 1px solid var(--panel-accent); color: var(--panel-ink);
 }
 .korr-chip .zahl { font-family: var(--font-zahl); }
+.ablese-warnung {
+  margin: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.35;
+  padding: 7px 10px; border-left: 3px solid var(--panel-accent); color: var(--panel-ink);
+}
+.ablese.unsicher #ergebnis-voll, .ablese.unsicher .ring,
+.ablese.unsicher .klartext, .ablese.unsicher .ablese-fuss { opacity: 0.4; }
 .ablese-hinweis { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--panel-muted); }
 .ablese-hinweis a { color: inherit; text-underline-offset: 2px; }
 
@@ -350,11 +362,16 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
       <div id="eingabe-hinweise" class="feld" aria-live="polite">
         <p class="hinweis ruhig" id="hinweis-leer" hidden></p>
         <p class="hinweis" id="hinweis-bereich" hidden></p>
+        <div class="hinweis vorschlag" id="vorschlag" hidden>
+          <p id="vorschlag-text"></p>
+          <div class="vorschlag-tasten" id="vorschlag-tasten"></div>
+        </div>
         <p class="hinweis ruhig" id="hinweis-grob" hidden></p>
       </div>
     </form>
 
-    <section class="ablese" aria-labelledby="ablese-titel">
+    <section class="ablese" id="ablese" aria-labelledby="ablese-titel">
+      <p class="ablese-warnung" id="ergebnis-warnung" hidden>Erst die Mühle prüfen. Der Wert passt eher zu einer anderen Referenzmühle.</p>
       <div class="ablese-kopf">
         <div>
           <div class="eyebrow" id="ablese-titel">Stell deine K-Ultra auf</div>
@@ -414,11 +431,11 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 
     <section class="block" aria-labelledby="dosis-titel">
       <h2 id="dosis-titel">Dosis anpassen</h2>
-      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite.</p>
+      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Verhältnis 1 : 16.</p>
       <div class="dosis-felder">
         <div class="feld">
           <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
-          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="16">
+          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="15">
         </div>
         <div class="feld">
           <label for="dosis-wasser">Wasser laut Rezept (g)</label>
@@ -434,8 +451,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
         </div>
       </div>
       <div class="dosis-ergebnis" aria-live="polite">
-        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">240 g</span></span>
-        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 15,0</span></span>
+        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">256 g</span></span>
+        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 16,0</span></span>
       </div>
     </section>
   </div>
@@ -534,6 +551,13 @@ function comandanteAequivalent(M) { return 24 + 0.5 * (M - 7); }
 function kBasis(m, wert) { return runde(3.3 * comandanteAequivalent(tageszahl(m, wert))); }
 function streuband(m) { return runde(5 + 3.3 * 0.5 * (0.5 * m.schritt / m.faktor)); }
 function imFilterbereich(m, wert) { return wert >= m.min - 1e-9 && wert <= m.max + 1e-9; }
+// Absicherung gegen vertauschte Mühlen: Welche anderen Mühlen führen diesen Wert in ihrem Filterbereich und auf ihrer Skala?
+function aufSkala(m, wert) { return Math.abs(wert / m.schritt - Math.round(wert / m.schritt)) < 1e-6; }
+function passendeMuehlen(schluessel, wert) {
+  return Object.keys(MUEHLEN).filter(function (k) {
+    return k !== schluessel && imFilterbereich(MUEHLEN[k], wert) && aufSkala(MUEHLEN[k], wert);
+  });
+}
 function umrechnen(schluessel, wert, korrektur) {
   const m = MUEHLEN[schluessel];
   const basisRoh = kBasis(m, wert);
@@ -698,6 +722,7 @@ function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); 
         ? "Gib den Wert ein, den 19grams für diese Mühle nennt, etwa " + wertAnzeigen(m, m.beispiel) + "."
         : "Diese Eingabe kann ich nicht lesen. Gib nur eine Zahl ein, etwa " + wertAnzeigen(m, m.beispiel) + ".";
       bereich.hidden = true;
+      vorschlagZeigen([]);
       $("ergebnis-voll").hidden = true;
       $("ergebnis-leer").hidden = false;
       $("ergebnis-klartext").textContent = "Sobald ein Wert dasteht, siehst du hier die Einstellung.";
@@ -713,6 +738,7 @@ function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); 
       bereich.textContent = "Liegt außerhalb des Filterbereichs, den 19grams für diese Mühle vorsieht. Wert prüfen. Vorgesehen sind " +
         wertAnzeigen(m, m.min) + " bis " + wertAnzeigen(m, m.max) + einh + ".";
     } else bereich.hidden = true;
+    vorschlagZeigen(r.imBereich ? [] : passendeMuehlen(zustand.muehle, wert));
 
     $("ergebnis-voll").hidden = false;
     $("ergebnis-leer").hidden = true;
@@ -728,6 +754,34 @@ function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); 
       $("ergebnis-korr-wert").textContent = vorzeichen(zustand.korrektur);
     } else chip.hidden = true;
     ringZeigen(r.k, r.von, r.bis);
+  }
+
+  // Wert liegt außerhalb der gewählten Mühle, passt aber zu einer anderen: Umstellen anbieten, Ergebnis abschwächen.
+  function vorschlagZeigen(kandidaten) {
+    const tasten = $("vorschlag-tasten");
+    tasten.textContent = "";
+    const unsicher = kandidaten.length > 0;
+    $("vorschlag").hidden = !unsicher;
+    $("ergebnis-warnung").hidden = !unsicher;
+    $("ablese").classList.toggle("unsicher", unsicher);
+    if (!unsicher) return;
+    $("vorschlag-text").textContent = "Der Wert " + $("wert").value.trim() + " passt zu " +
+      (kandidaten.length === 1 ? "einer anderen Mühle" : "anderen Mühlen") + " bei 19grams. Mühle umstellen auf:";
+    kandidaten.forEach(function (k) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = MUEHLEN[k].name;
+      b.addEventListener("click", function () { muehleUmstellen(k); });
+      tasten.appendChild(b);
+    });
+  }
+  // Mühle wechseln und den eingetippten Wert behalten (anders als die Auswahlliste, die den Beispielwert setzt).
+  function muehleUmstellen(schluessel) {
+    zustand.muehle = schluessel;
+    $("muehle").value = schluessel;
+    rechnenUndZeigen();
+    merkenSchreiben();
+    $("muehle").focus();
   }
 
   function korrekturZeigen() {

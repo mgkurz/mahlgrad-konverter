@@ -8,6 +8,7 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 
 - Du tippst den Wert deiner Referenzmühle von der 19grams-Türchenseite ein. Unterstützt sind Comandante mit Red Clix (empfohlen), Comandante C40 MK4, Varia VS3 Gen 2, Baratza Encore ESP und Hario Mini-Slim+.
 - Die Seite zeigt die K-Ultra-Einstellung in der Schreibweise Zahl.Klick. Beispiel: 7.8 heißt Ring auf 7 plus 8 Klicks, 100 Klicks je Umdrehung. Dazu gibt es einen Streubereich.
+- Passt der eingetippte Wert nicht zur gewählten Mühle, aber zu einer anderen (etwa 24 bei Red Clix statt bei der C40), bietet die Seite das Umstellen an und schwächt das Ergebnis solange ab.
 - Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten.
 - Ein kleiner Dosis-Rechner liefert die passende Wassermenge.
 - Nur Filter, kein Espresso.
