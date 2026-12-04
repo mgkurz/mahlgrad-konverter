@@ -379,8 +379,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
         <div>
           <div class="eyebrow" id="ablese-titel">Stell deine K-Ultra auf</div>
           <div id="ergebnis-voll">
-            <div class="gross" id="ergebnis-notation" aria-live="polite">7.8</div>
-            <div class="klicks"><span id="ergebnis-klicks">78</span> Klicks ab Nullpunkt</div>
+            <div class="gross" id="ergebnis-notation" aria-live="polite">6.8</div>
+            <div class="klicks"><span id="ergebnis-klicks">68</span> Klicks ab Nullpunkt</div>
           </div>
           <div class="leer-text" id="ergebnis-leer" hidden>Noch kein Wert</div>
         </div>
@@ -400,10 +400,10 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
           </g>
         </svg>
       </div>
-      <p class="klartext" id="ergebnis-klartext">Ring auf 7, dann 8 Klicks weiter</p>
+      <p class="klartext" id="ergebnis-klartext">Ring auf 6, dann 8 Klicks weiter</p>
       <div class="ablese-fuss" id="ergebnis-fuss">
-        <span>Bereich <strong id="ergebnis-bereich">7.2 bis 8.4</strong></span>
-        <span class="korr-chip" id="ergebnis-korr" hidden>Umrechnung <span class="zahl" id="ergebnis-basis">7.8</span>, deine Korrektur <span class="zahl" id="ergebnis-korr-wert">+3</span></span>
+        <span>Bereich <strong id="ergebnis-bereich">6.2 bis 7.4</strong></span>
+        <span class="korr-chip" id="ergebnis-korr" hidden>Umrechnung <span class="zahl" id="ergebnis-basis">6.8</span>, deine Korrektur <span class="zahl" id="ergebnis-korr-wert">+3</span></span>
       </div>
       <p class="ablese-hinweis">Startwert ohne Gewähr, kein Angebot von 19grams. <a href="#nutzung">Nutzungsbedingungen</a></p>
     </section>
@@ -464,9 +464,10 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
     <summary>Hinweise zur Umrechnung</summary>
     <ul>
       <li><strong>Startwert, kein Gesetz.</strong> Jede Mühle mahlt etwas anders, die Uhr hat das letzte Wort.</li>
-      <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Praxisfaktor 3,3 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen streuen um etwa 5 Klicks, deshalb der Bereich.</li>
+      <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Faktor 2,9 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen ergeben rund 3,3, damit lief der Kaffee an einer K-Ultra aber zu schnell durch. Solche Werte streuen um etwa 5 Klicks, deshalb der Bereich.</li>
+      <li><strong>Geändert am 04.12.2026.</strong> Der Faktor ist von 3,3 auf 2,9 gesenkt, die Startwerte liegen rund 10 Klicks feiner. Hast du schon eine Korrektur gespeichert, setz sie zurück und brüh einmal neu.</li>
       <li><strong>Nullpunkt.</strong> Null ist die Stelle, an der die Kurbel beim Zudrehen Widerstand bekommt, nicht ganz fest zugedreht. Prüf einmal, ob der Zeiger dort auf 0 steht. Eine Abweichung fängt die Korrektur auf.</li>
-      <li><strong>Üblicher Filterbereich</strong> der K-Ultra: etwa 7 bis 9. Höhere Zahl heißt gröber.</li>
+      <li><strong>Größenordnung.</strong> Die Startwerte des Kalenders liegen meist zwischen 6.5 und 8. Höhere Zahl heißt gröber.</li>
       <li><strong>So liest du den Wert bei 19grams ab.</strong> Auf der Türchen-Seite unter „Deine Mühle“ im Auswahlfeld „Comandante C40 mit Red Clix“ wählen, Klickzahl hier eintippen.</li>
       <li><strong>Schreibweise.</strong> 7.8 ist keine Dezimalzahl. Die Zahl vor dem Punkt ist die Ziffer auf dem Ring, die Zahl dahinter die Klicks danach. Eine Umdrehung hat 100 Klicks.</li>
     </ul>
@@ -522,7 +523,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <h3>Marken</h3>
   <p>19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza und Hario sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur beschreibend genannt, um die Mühlen und die Herkunft der Startwerte zu bezeichnen. Es besteht keine Verbindung zu den Inhabern, Logos werden nicht verwendet.</p>
   <h3>Herkunft der Werte</h3>
-  <p>Die Mühlenparameter sind aus den öffentlich genannten Startwerten des Filter-Adventskalenders 2026 von 19grams abgeleitet, der Umrechnungsfaktor aus frei zugänglichen Praxistabellen. Beides sind Erfahrungswerte, keine Herstellerangaben.</p>
+  <p>Die Mühlenparameter sind aus den öffentlich genannten Startwerten des Filter-Adventskalenders 2026 von 19grams abgeleitet, der Umrechnungsfaktor aus frei zugänglichen Praxistabellen, nach eigenen Messungen an einer K-Ultra angepasst. Beides sind Erfahrungswerte, keine Herstellerangaben.</p>
   <h3>Charakter der Ergebnisse</h3>
   <p>Das Ergebnis ist ein Startwert, kein verbindlicher Wert. Jede Mühle mahlt etwas anders, die Brühzeit hat das letzte Wort.</p>
   <p class="legal-note">Die Seite wird ohne Gewähr bereitgestellt. Eine Haftung für Aktualität, Richtigkeit und Vollständigkeit der Angaben und der Umrechnung ist ausgeschlossen.</p>
@@ -532,6 +533,9 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 <script>
 "use strict";
 // ===== REIN-START (reine Rechenfunktionen, ohne DOM) =====
+// K-Ultra-Klicks je Comandante-Klick (C40). Praxistabellen ergeben rund 3,3.
+// Nach eigenen Messungen an einer K-Ultra am 04.12.2026 auf 2,9 gesenkt, mit 3,3 lief der Kaffee zu schnell durch.
+const K_JE_COMANDANTE = 2.9;
 const MUEHLEN = {
   redclix: { name: "Comandante Red Clix (empfohlen)", anker: 48, faktor: 1, schritt: 1, min: 40, max: 64, einheit: "Klicks", beispiel: 47 },
   c40:     { name: "Comandante C40 MK4", anker: 24, faktor: 0.5, schritt: 1, min: 20, max: 32, einheit: "Klicks", beispiel: 24 },
@@ -552,8 +556,8 @@ function zahlLesen(text) {
 function runde(x) { return Math.round(Number(x.toFixed(9))); }
 function tageszahl(m, wert) { return 7 + (wert - m.anker) / m.faktor; }
 function comandanteAequivalent(M) { return 24 + 0.5 * (M - 7); }
-function kBasis(m, wert) { return runde(3.3 * comandanteAequivalent(tageszahl(m, wert))); }
-function streuband(m) { return runde(5 + 3.3 * 0.5 * (0.5 * m.schritt / m.faktor)); }
+function kBasis(m, wert) { return runde(K_JE_COMANDANTE * comandanteAequivalent(tageszahl(m, wert))); }
+function streuband(m) { return runde(5 + K_JE_COMANDANTE * 0.5 * (0.5 * m.schritt / m.faktor)); }
 function imFilterbereich(m, wert) { return wert >= m.min - 1e-9 && wert <= m.max + 1e-9; }
 // Absicherung gegen vertauschte Mühlen: Welche anderen Mühlen führen diesen Wert in ihrem Filterbereich und auf ihrer Skala?
 function aufSkala(m, wert) { return Math.abs(wert / m.schritt - Math.round(wert / m.schritt)) < 1e-6; }
@@ -597,7 +601,7 @@ function korrekturText(k) {
 function korrekturValidieren(v) { return Number.isInteger(v) ? v : 0; }
 function wasserFuer(kaffee, wasser, meine) { return Math.round(wasser * meine / kaffee); }
 function verhaeltnis(kaffee, wasser) { return "1 : " + dezimalDe(wasser / kaffee, 1); }
-function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); }
+function grobProStufe(m) { return Math.round(K_JE_COMANDANTE * 0.5 * m.schritt / m.faktor); }
 // Adresse der Türchenseite bei 19grams für ein Datum. Nur 1. bis 24. Dezember 2026, sonst null.
 // Beobachtetes Adressmuster, keine Zusage von 19grams. Dient nur als Linkziel, es wird nichts abgerufen oder übernommen.
 function tuerchenAdresse(datum) {

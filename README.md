@@ -16,23 +16,23 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 
 ## Rechenweg
 
-19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Der Konverter rechnet aus dem eingegebenen Wert auf den Comandante-Wert zurück und multipliziert mit dem Praxisfaktor 3,3 K-Ultra-Klicks je Comandante-Klick. Praxistabellen streuen um etwa 5 Klicks, deshalb zeigt die Seite einen Bereich. Herstellerangaben in Mikrometern taugen nicht zur Umrechnung, weil die Hersteller Unterschiedliches messen.
+19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Der Konverter rechnet aus dem eingegebenen Wert auf den Comandante-Wert zurück und multipliziert mit dem Faktor 2,9 K-Ultra-Klicks je Comandante-Klick. Solche Umrechnungen streuen um etwa 5 Klicks, deshalb zeigt die Seite einen Bereich. Herstellerangaben in Mikrometern taugen nicht zur Umrechnung, weil die Hersteller Unterschiedliches messen.
 
 ```
 Tageszahl = 7 + (Wert − Anker) / Faktor
 Comandante = 24 + 0,5 × (Tageszahl − 7)
-K-Ultra-Klicks = round(3,3 × Comandante)
+K-Ultra-Klicks = round(2,9 × Comandante)
 ```
 
 Die Rechenfunktionen stehen in `index.html` gebündelt zwischen den Markern `REIN-START` und `REIN-ENDE`.
 
 ## Herkunft der Werte
 
-Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Faktor 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds).
+Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Ausgangswert 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds). Nach eigenen Messungen an einer K-Ultra ist der Faktor am 04.12.2026 auf 2,9 gesenkt.
 
 Beides sind Erfahrungswerte, keine Herstellerangaben. Der Wert ist ein Startpunkt, kein Gesetz. Wer die eigene Mühle kennt, korrigiert nach dem ersten Brühen.
 
-An einer K-Ultra geprüft (Dezember 2026): Bei Red Clix 46 bis 48 lag die Durchlaufzeit ohne Korrektur bei 2:50 bis 3:00 Minuten. Andere Bereiche der Skala sind noch nicht geprüft.
+An einer K-Ultra geprüft (Dezember 2026): Mit dem Faktor 3,3 lag die Brühzeit bei Red Clix 47 und 50 ohne Korrektur jeweils bei 2:15 Minuten, also unter dem Zielfenster. Der Faktor ist deshalb auf 2,9 gesenkt. Die Bestätigung mit dem neuen Wert steht noch aus. Grundlage sind eine Mühle und zwei Messpunkte, andere Bereiche der Skala sind nicht geprüft.
 
 ## Technik und Datenschutz
 
