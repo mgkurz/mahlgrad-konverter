@@ -518,6 +518,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <p>Der von mir, Martin Kurz, geschriebene Quelltext (HTML, CSS, JavaScript) und die Texte dieser Seite stehen unter der MIT-Lizenz. Du darfst sie nutzen, verändern und weitergeben, auch kommerziell. Bedingung ist, dass der Copyright-Vermerk und der Lizenztext erhalten bleiben. Den vollständigen Lizenztext findest du im Repository: <a href="https://github.com/mgkurz/mahlgrad-konverter/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
   <h3>Fremdinhalte</h3>
   <p>Die mitgelieferte Schrift IBM Plex (Sans und Mono) stammt von IBM und steht unter der <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Der Lizenztext liegt im Repository unter <a href="fonts/LICENSE.txt">fonts/LICENSE.txt</a>. Die Schrift ist nicht von der MIT-Lizenz erfasst.</p>
+  <p>Im Dezember 2026 verlinkt die Seite auf die Türchenseite des jeweiligen Tages bei 19grams. Das ist nur ein Link: Rezepte, Texte und Bilder von dort werden hier weder übernommen noch eingebettet. Sie gehören 19grams und sind nicht von der MIT-Lizenz erfasst. Für die Inhalte der verlinkten Seite ist allein 19grams verantwortlich. Die Adresse folgt einem beobachteten Muster, ändert 19grams sie, führt der Link ins Leere.</p>
   <h3>Marken</h3>
   <p>19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza und Hario sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur beschreibend genannt, um die Mühlen und die Herkunft der Startwerte zu bezeichnen. Es besteht keine Verbindung zu den Inhabern, Logos werden nicht verwendet.</p>
   <h3>Herkunft der Werte</h3>
@@ -598,6 +599,7 @@ function wasserFuer(kaffee, wasser, meine) { return Math.round(wasser * meine / 
 function verhaeltnis(kaffee, wasser) { return "1 : " + dezimalDe(wasser / kaffee, 1); }
 function grobProStufe(m) { return Math.round(3.3 * 0.5 * m.schritt / m.faktor); }
 // Adresse der Türchenseite bei 19grams für ein Datum. Nur 1. bis 24. Dezember 2026, sonst null.
+// Beobachtetes Adressmuster, keine Zusage von 19grams. Dient nur als Linkziel, es wird nichts abgerufen oder übernommen.
 function tuerchenAdresse(datum) {
   if (datum.getFullYear() !== 2026 || datum.getMonth() !== 11) return null;
   const tag = datum.getDate();

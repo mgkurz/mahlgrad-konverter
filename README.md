@@ -11,6 +11,7 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 - Passt der eingetippte Wert nicht zur gewählten Mühle, aber zu einer anderen (etwa 24 bei Red Clix statt bei der C40), bietet die Seite das Umstellen an und schwächt das Ergebnis solange ab.
 - Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten.
 - Ein kleiner Dosis-Rechner liefert die passende Wassermenge, voreingestellt ist das Grundrezept des Kalenders (16 g auf 255 g).
+- Im Dezember 2026 steht im Kopf ein Link zur Türchenseite des Tages bei 19grams. Die Seite ruft dort nichts ab, der Link wird erst beim Anklicken geöffnet.
 - Nur Filter, kein Espresso.
 
 ## Rechenweg
@@ -53,5 +54,6 @@ Nicht von der MIT-Lizenz erfasst:
 
 - Die Schrift IBM Plex (Sans und Mono) von IBM steht unter der SIL Open Font License 1.1. Die Dateien liegen als unveränderte Originale vor, der Lizenztext steht in `fonts/LICENSE.txt`.
 - Marken- und Produktnamen Dritter (19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza, Hario) gehören ihren Inhabern und werden nur beschreibend genannt.
+- Die Inhalte der verlinkten Türchenseiten (Rezepte, Texte, Bilder) gehören 19grams. Der Konverter setzt nur einen Link auf die Seite des Tages und übernimmt nichts davon. Das Adressmuster ist beobachtet, keine Zusage von 19grams.
 
 Dies ist ein privates Projekt ohne Verbindung zu diesen Unternehmen.
