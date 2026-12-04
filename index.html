@@ -202,6 +202,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   border: 1px solid var(--panel-accent); color: var(--panel-ink);
 }
 .korr-chip .zahl { font-family: var(--font-zahl); }
+.ablese-hinweis { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--panel-muted); }
+.ablese-hinweis a { color: inherit; text-underline-offset: 2px; }
 
 /* Seitenblöcke: Eichung, Dosis */
 .neben { display: grid; gap: 26px; min-width: 0; align-content: start; }
@@ -383,6 +385,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
         <span>Bereich <strong id="ergebnis-bereich">7.2 bis 8.4</strong></span>
         <span class="korr-chip" id="ergebnis-korr" hidden>Umrechnung <span class="zahl" id="ergebnis-basis">7.8</span>, deine Korrektur <span class="zahl" id="ergebnis-korr-wert">+3</span></span>
       </div>
+      <p class="ablese-hinweis">Startwert ohne Gewähr, kein Angebot von 19grams. <a href="#nutzung">Nutzungsbedingungen</a></p>
     </section>
   </main>
 
