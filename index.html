@@ -16,7 +16,7 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexMono-SemiBold.woff2") format("woff2"); }
 
 /* Layout: Telefon zuerst, eine Spalte. Oben Eingabe, darunter das dunkle Ablesefeld mit Einstellring.
-   Ab Tabletbreite rechts daneben Eichung und Dosis. Farbwelt: gebürsteter Stahl, Kaffeekirsche. */
+   Ab Tabletbreite rechts daneben Rezept mit Aufguss und Eichung. Farbwelt: gebürsteter Stahl, Kaffeekirsche. */
 :root {
   color-scheme: light;
   --bg: #e8eceb;
@@ -108,7 +108,7 @@ img { max-width: 100%; }
 .kopf .tuerchen a:hover { text-decoration-thickness: 2px; }
 
 /* Werkzeug: Eingabe plus Ablesefeld */
-.werkzeug { display: grid; gap: 14px; min-width: 0; }
+.werkzeug { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .eingabe { display: grid; gap: 12px; }
 .feld { display: grid; gap: 5px; min-width: 0; }
 .feld > label, .feld > .label {
@@ -148,6 +148,10 @@ button:hover { border-color: var(--muted); }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: 0.45; cursor: default; transform: none; }
 .stepper button { font-family: var(--font-zahl); font-size: 1.6rem; line-height: 1; padding: 0; }
+/* Schnelltasten unter einem Feld, gewählte Taste mit aria-pressed hervorgehoben */
+.schnell-tasten { display: flex; flex-wrap: wrap; gap: 6px; }
+.schnell-tasten button { font-family: var(--font-zahl); min-width: 64px; min-height: 44px; font-size: 0.95rem; }
+.schnell-tasten button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 select:focus-visible, input:focus-visible { outline-offset: 0; }
 
@@ -199,6 +203,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 .ring #zeiger { transform-box: view-box; transform-origin: 100px 100px; transition: transform 0.35s ease-out; }
 
 .klartext { margin: 0; font-size: 1.02rem; font-weight: 500; color: var(--panel-ink); text-wrap: pretty; }
+.ablese-menge { margin: -4px 0 0; font-size: 0.9rem; color: var(--panel-muted); }
 .ablese-fuss {
   display: flex; flex-wrap: wrap; gap: 6px 16px;
   font-size: 0.88rem; color: var(--panel-muted);
@@ -215,11 +220,11 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   padding: 7px 10px; border-left: 3px solid var(--panel-accent); color: var(--panel-ink);
 }
 .ablese.unsicher #ergebnis-voll, .ablese.unsicher .ring,
-.ablese.unsicher .klartext, .ablese.unsicher .ablese-fuss { opacity: 0.4; }
+.ablese.unsicher .klartext, .ablese.unsicher .ablese-menge, .ablese.unsicher .ablese-fuss { opacity: 0.4; }
 .ablese-hinweis { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--panel-muted); }
 .ablese-hinweis a { color: inherit; text-underline-offset: 2px; }
 
-/* Seitenblöcke: Eichung, Dosis */
+/* Seitenblöcke: Rezept und Aufguss, Eichung */
 .neben { display: grid; gap: 26px; min-width: 0; align-content: start; }
 .block { display: grid; gap: 12px; min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
 .block h2 { margin: 0; font-size: 1.1rem; font-weight: 600; text-wrap: balance; }
@@ -248,11 +253,16 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 .status[data-zustand="unmoeglich"] .punkt { background: var(--warn); }
 
 .dosis-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.dosis-felder .feld.breit { grid-column: 1 / -1; }
 .dosis-felder input { font-family: var(--font-zahl); font-size: 1.15rem; }
-.meine-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
-.meine-zeile button { font-family: var(--font-zahl); min-width: 56px; }
-.meine-zeile button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.aufguss { display: grid; gap: 8px; }
+.aufguss h3 { margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.aufguss-plan { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.93rem; }
+.aufguss-plan li {
+  display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 10px; align-items: baseline;
+  padding: 7px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-klein);
+}
+.aufguss-plan .zeit { font-family: var(--font-zahl); font-weight: 600; color: var(--muted); }
+.aufguss-plan strong { font-family: var(--font-zahl); font-weight: 600; }
 .dosis-ergebnis {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
   padding: 10px 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-klein);
@@ -362,8 +372,25 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
           <button type="button" id="wert-plus" aria-label="Wert erhöhen">+</button>
         </div>
       </div>
+      <div class="feld">
+        <label for="dosis-meine">Meine Kaffeemenge</label>
+        <div class="stepper">
+          <button type="button" id="menge-minus" aria-label="Kaffeemenge verringern">−</button>
+          <div class="wertbox">
+            <input type="text" id="dosis-meine" name="menge" inputmode="decimal" autocomplete="off" spellcheck="false" value="16" aria-describedby="eingabe-hinweise">
+            <span class="einheit">g</span>
+          </div>
+          <button type="button" id="menge-plus" aria-label="Kaffeemenge erhöhen">+</button>
+        </div>
+        <div class="schnell-tasten" id="menge-schnell" role="group" aria-label="Kaffeemenge schnell wählen">
+          <button type="button" data-gramm="16" aria-pressed="true">16 g</button>
+          <button type="button" data-gramm="19" aria-pressed="false">19 g</button>
+          <button type="button" data-gramm="34" aria-pressed="false">34 g</button>
+        </div>
+      </div>
       <div id="eingabe-hinweise" class="feld" aria-live="polite">
         <p class="hinweis ruhig" id="hinweis-leer" hidden></p>
+        <p class="hinweis ruhig" id="hinweis-menge" hidden></p>
         <p class="hinweis" id="hinweis-bereich" hidden></p>
         <div class="hinweis vorschlag" id="vorschlag" hidden>
           <p id="vorschlag-text"></p>
@@ -401,18 +428,47 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
         </svg>
       </div>
       <p class="klartext" id="ergebnis-klartext">Ring auf 6, dann 8 Klicks weiter</p>
+      <p class="ablese-menge" id="ergebnis-menge" hidden></p>
       <div class="ablese-fuss" id="ergebnis-fuss">
         <span>Bereich <strong id="ergebnis-bereich">6.2 bis 7.4</strong></span>
-        <span class="korr-chip" id="ergebnis-korr" hidden>Umrechnung <span class="zahl" id="ergebnis-basis">6.8</span>, deine Korrektur <span class="zahl" id="ergebnis-korr-wert">+3</span></span>
+        <span class="korr-chip" id="ergebnis-korr" hidden></span>
       </div>
       <p class="ablese-hinweis">Startwert ohne Gewähr, kein Angebot von 19grams. <a href="#nutzung">Nutzungsbedingungen</a></p>
     </section>
   </main>
 
   <div class="neben">
+    <section class="block" aria-labelledby="dosis-titel">
+      <h2 id="dosis-titel">Rezept und Aufguss</h2>
+      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Grundrezept des Kalenders, 16 g auf 255 g. Aus deiner Kaffeemenge oben ergeben sich Wassermenge und Aufguss.</p>
+      <div class="dosis-felder">
+        <div class="feld">
+          <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
+          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="16">
+        </div>
+        <div class="feld">
+          <label for="dosis-wasser">Wasser laut Rezept (g)</label>
+          <input type="text" id="dosis-wasser" inputmode="decimal" autocomplete="off" value="255">
+        </div>
+      </div>
+      <div class="dosis-ergebnis" aria-live="polite">
+        <span><span class="klein">Wasser gesamt </span><span class="wasser" id="dosis-ergebnis">255 g</span></span>
+        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 15,9</span></span>
+      </div>
+      <div class="aufguss" id="aufguss">
+        <h3 id="aufguss-titel">Aufguss für <span id="aufguss-menge">16</span> g</h3>
+        <ol class="aufguss-plan" aria-labelledby="aufguss-titel">
+          <li><span class="zeit">0:00</span><span><strong id="aufguss-bloom">32 g</strong> aufgießen und quellen lassen</span></li>
+          <li><span class="zeit">0:45</span><span>auffüllen bis <strong id="aufguss-mitte">150 g</strong></span></li>
+          <li><span class="zeit">1:15</span><span>auffüllen bis <strong id="aufguss-ende">255 g</strong>, dann durchlaufen lassen</span></li>
+        </ol>
+        <p class="hinweis ruhig">Zeiten und Aufteilung folgen dem Grundschema des Kalenders. Weicht das Tagesrezept davon ab, gilt das Tagesrezept.</p>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="eich-titel">
       <h2 id="eich-titel">Nach dem Brühen</h2>
-      <p>Zielzeit sind 2:30 bis 3:15 Minuten, vom ersten Aufgießen bis der Strahl in einzelne Tropfen übergeht oder der Wasserspiegel im Kaffeebett verschwindet. Lief er schneller durch, mahl feiner. Brauchte er länger, mahl gröber. Im Fenster: so lassen.</p>
+      <p>Zielzeit sind 2:30 bis 3:15 Minuten, vom ersten Aufgießen bis der Strahl in einzelne Tropfen übergeht oder der Wasserspiegel im Kaffeebett verschwindet. Lief er schneller durch, mahl feiner. Brauchte er länger, mahl gröber. Im Fenster: so lassen. Die Korrektur gilt für alle Mengen, eiche sie deshalb am besten mit der Rezeptmenge.</p>
       <div class="zeitskala" aria-hidden="true">
         <div><span class="z">unter 2:30</span><span class="t">feiner</span></div>
         <div class="mitte"><span class="z">2:30 bis 3:15</span><span class="t">so lassen</span></div>
@@ -431,33 +487,6 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
       <p class="status" id="speicher-status" aria-live="polite"><span class="punkt" aria-hidden="true"></span><span id="speicher-text"></span></p>
       <p class="hinweis ruhig">Die Korrektur wird nur in diesem Browser gespeichert. Auf einem zweiten Gerät trägst du sie einmal nach.</p>
     </section>
-
-    <section class="block" aria-labelledby="dosis-titel">
-      <h2 id="dosis-titel">Dosis anpassen</h2>
-      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Grundrezept des Kalenders, 16 g auf 255 g, rund 1 : 16.</p>
-      <div class="dosis-felder">
-        <div class="feld">
-          <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
-          <input type="text" id="dosis-kaffee" inputmode="decimal" autocomplete="off" value="16">
-        </div>
-        <div class="feld">
-          <label for="dosis-wasser">Wasser laut Rezept (g)</label>
-          <input type="text" id="dosis-wasser" inputmode="decimal" autocomplete="off" value="255">
-        </div>
-        <div class="feld breit">
-          <label for="dosis-meine">Meine Kaffeemenge (g)</label>
-          <div class="meine-zeile">
-            <input type="text" id="dosis-meine" inputmode="decimal" autocomplete="off" value="16">
-            <button type="button" id="dosis-16" data-gramm="16" aria-pressed="true">16</button>
-            <button type="button" id="dosis-19" data-gramm="19" aria-pressed="false">19</button>
-          </div>
-        </div>
-      </div>
-      <div class="dosis-ergebnis" aria-live="polite">
-        <span><span class="klein">Wasser für deine Menge </span><span class="wasser" id="dosis-ergebnis">255 g</span></span>
-        <span class="klein">Verhältnis <span class="zahl" id="dosis-verhaeltnis">1 : 15,9</span></span>
-      </div>
-    </section>
   </div>
 
   <details class="hinweise" id="hinweise">
@@ -466,6 +495,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
       <li><strong>Startwert, kein Gesetz.</strong> Jede Mühle mahlt etwas anders, die Uhr hat das letzte Wort.</li>
       <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Faktor 2,9 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen ergeben rund 3,3, damit lief der Kaffee an einer K-Ultra aber zu schnell durch. Solche Werte streuen um etwa 5 Klicks, deshalb der Bereich.</li>
       <li><strong>Geändert am 04.12.2026.</strong> Der Faktor ist von 3,3 auf 2,9 gesenkt, die Startwerte liegen rund 10 Klicks feiner. Hast du schon eine Korrektur gespeichert, setz sie zurück und brüh einmal neu.</li>
+      <li><strong>Andere Menge.</strong> Weicht deine Kaffeemenge von der Rezeptmenge ab, rechnet der Konverter 1 Klick je 3 g Abweichung ein, gerundet. Mehr Kaffee heißt gröber, weniger feiner. Bei 16 g im Rezept sind das etwa 2 Klicks feiner für 10 g, 1 Klick gröber für 20 g, 3 Klicks für 25 g, 5 für 30 g und 6 für 35 g. 19grams selbst rät bei mehr Kaffee nur zu einer Spur gröber, bei weniger zu einer Spur feiner. Die Regel ist ein vorläufiger eigener Erfahrungswert aus einem einzelnen Brühgang mit 35 g.</li>
       <li><strong>Nullpunkt.</strong> Null ist die Stelle, an der die Kurbel beim Zudrehen Widerstand bekommt, nicht ganz fest zugedreht. Prüf einmal, ob der Zeiger dort auf 0 steht. Eine Abweichung fängt die Korrektur auf.</li>
       <li><strong>Größenordnung.</strong> Die Startwerte des Kalenders liegen meist zwischen 6.5 und 8. Höhere Zahl heißt gröber.</li>
       <li><strong>So liest du den Wert bei 19grams ab.</strong> Auf der Türchen-Seite unter „Deine Mühle“ im Auswahlfeld „Comandante C40 mit Red Clix“ wählen, Klickzahl hier eintippen.</li>
@@ -519,11 +549,11 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <p>Der von mir, Martin Kurz, geschriebene Quelltext (HTML, CSS, JavaScript) und die Texte dieser Seite stehen unter der MIT-Lizenz. Du darfst sie nutzen, verändern und weitergeben, auch kommerziell. Bedingung ist, dass der Copyright-Vermerk und der Lizenztext erhalten bleiben. Den vollständigen Lizenztext findest du im Repository: <a href="https://github.com/mgkurz/mahlgrad-konverter/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
   <h3>Fremdinhalte</h3>
   <p>Die mitgelieferte Schrift IBM Plex (Sans und Mono) stammt von IBM und steht unter der <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Der Lizenztext liegt im Repository unter <a href="fonts/LICENSE.txt">fonts/LICENSE.txt</a>. Die Schrift ist nicht von der MIT-Lizenz erfasst.</p>
-  <p>Im Dezember 2026 verlinkt die Seite auf die Türchenseite des jeweiligen Tages bei 19grams. Das ist nur ein Link: Rezepte, Texte und Bilder von dort werden hier weder übernommen noch eingebettet. Sie gehören 19grams und sind nicht von der MIT-Lizenz erfasst. Für die Inhalte der verlinkten Seite ist allein 19grams verantwortlich. Die Adresse folgt einem beobachteten Muster, ändert 19grams sie, führt der Link ins Leere.</p>
+  <p>Im Dezember 2026 verlinkt die Seite auf die Türchenseite des jeweiligen Tages bei 19grams. Das ist nur ein Link: Texte und Bilder von dort werden hier weder übernommen noch eingebettet. Übernommen sind nur Eckwerte des Grundrezepts als Voreinstellung, also Kaffee- und Wassermenge sowie Zeiten und Aufteilung der Aufgüsse, in eigenen Worten wiedergegeben. Die Inhalte der Türchenseiten gehören 19grams und sind nicht von der MIT-Lizenz erfasst. Für die Inhalte der verlinkten Seite ist allein 19grams verantwortlich. Die Adresse folgt einem beobachteten Muster, ändert 19grams sie, führt der Link ins Leere.</p>
   <h3>Marken</h3>
   <p>19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza und Hario sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur beschreibend genannt, um die Mühlen und die Herkunft der Startwerte zu bezeichnen. Es besteht keine Verbindung zu den Inhabern, Logos werden nicht verwendet.</p>
   <h3>Herkunft der Werte</h3>
-  <p>Die Mühlenparameter sind aus den öffentlich genannten Startwerten des Filter-Adventskalenders 2026 von 19grams abgeleitet, der Umrechnungsfaktor aus frei zugänglichen Praxistabellen, nach eigenen Messungen an einer K-Ultra angepasst. Beides sind Erfahrungswerte, keine Herstellerangaben.</p>
+  <p>Die Mühlenparameter sind aus den öffentlich genannten Startwerten des Filter-Adventskalenders 2026 von 19grams abgeleitet, der Umrechnungsfaktor aus frei zugänglichen Praxistabellen, nach eigenen Messungen an einer K-Ultra angepasst. Der Mengen-Zuschlag von 1 K-Ultra-Klick je 3 g Abweichung von der Rezeptmenge ist ein vorläufiger eigener Erfahrungswert, gestützt auf einen eigenen Brühgang. Das alles sind Erfahrungswerte, keine Herstellerangaben.</p>
   <h3>Charakter der Ergebnisse</h3>
   <p>Das Ergebnis ist ein Startwert, kein verbindlicher Wert. Jede Mühle mahlt etwas anders, die Brühzeit hat das letzte Wort.</p>
   <p class="legal-note">Die Seite wird ohne Gewähr bereitgestellt. Eine Haftung für Aktualität, Richtigkeit und Vollständigkeit der Angaben und der Umrechnung ist ausgeschlossen.</p>
@@ -566,13 +596,46 @@ function passendeMuehlen(schluessel, wert) {
     return k !== schluessel && imFilterbereich(MUEHLEN[k], wert) && aufSkala(MUEHLEN[k], wert);
   });
 }
-function umrechnen(schluessel, wert, korrektur) {
+// Kaffeemenge: Zuschlag in K-Ultra-Klicks für Abweichungen von der Rezeptmenge.
+// Vorläufiger eigener Erfahrungswert, gestützt auf einen Brühgang mit 35 g am 06.12.2026.
+// Zuerst 6 g je Klick, mit 35 g lief der Kaffee damit deutlich zu langsam durch.
+const GRAMM_JE_ZUSCHLAGSKLICK = 3;
+const MENGE_MIN = 10;
+const MENGE_MAX = 35;
+// Grundschema des Kalenders: bei 0:45 auf 150 von 255 g Wasser auffüllen
+const ANTEIL_ZWISCHENZIEL = 150 / 255;
+
+// Symmetrisch runden, Hälften weg von null (−0,5 ergibt −1). Gleitkomma-Schutz wie in runde.
+function rundeSymmetrisch(x) {
+  const s = Number(x.toFixed(9));
+  const betrag = Math.round(Math.abs(s));
+  return s < 0 && betrag > 0 ? -betrag : betrag;
+}
+// Mehr Kaffee gröber, weniger feiner: 1 Klick je GRAMM_JE_ZUSCHLAGSKLICK Abweichung von der Rezeptmenge
+function mengenZuschlag(kaffeeRezept, meine) {
+  return rundeSymmetrisch((meine - kaffeeRezept) / GRAMM_JE_ZUSCHLAGSKLICK);
+}
+// Auf 5 g runden, Hälften nach oben
+function rund5(x) { return runde(x / 5) * 5; }
+// Aufguss nach dem Grundschema: erst die doppelte Kaffeemenge, dann Zwischenziel, dann Endmenge.
+// Die Mitte wird aus der ungerundeten Endmenge gerechnet.
+function aufgussPlan(kaffee, wasser, meine) {
+  const endeRoh = meine * wasser / kaffee;
+  return { bloom: runde(2 * meine), mitte: rund5(endeRoh * ANTEIL_ZWISCHENZIEL), ende: rund5(endeRoh) };
+}
+// Taste am Mengenfeld: nächste ganze Grammzahl in Tastenrichtung, geklemmt auf MENGE_MIN bis MENGE_MAX
+function mengeNachTaste(v, richtung) {
+  const ganz = Number.isInteger(v) ? v + richtung : (richtung > 0 ? Math.ceil(v) : Math.floor(v));
+  return Math.min(MENGE_MAX, Math.max(MENGE_MIN, ganz));
+}
+function umrechnen(schluessel, wert, korrektur, zuschlag) {
   const m = MUEHLEN[schluessel];
+  const z = zuschlag || 0;
   const basisRoh = kBasis(m, wert);
   const basis = Math.max(0, basisRoh);
-  const k = Math.max(0, basisRoh + korrektur);
+  const k = Math.max(0, basisRoh + z + korrektur);
   const band = streuband(m);
-  return { basis: basis, k: k, band: band, von: Math.max(0, k - band), bis: k + band, imBereich: imFilterbereich(m, wert) };
+  return { basis: basis, zuschlag: z, k: k, band: band, von: Math.max(0, k - band), bis: k + band, imBereich: imFilterbereich(m, wert) };
 }
 function notation(n) { return Math.floor(n / 10) + "." + (n % 10); }
 function klartext(n) {
@@ -599,7 +662,21 @@ function korrekturText(k) {
   return vorzeichen(k) + (Math.abs(k) === 1 ? " Klick" : " Klicks");
 }
 function korrekturValidieren(v) { return Number.isInteger(v) ? v : 0; }
-function wasserFuer(kaffee, wasser, meine) { return Math.round(wasser * meine / kaffee); }
+function mengeAnzeigen(g) { return Number.isInteger(g) ? String(g) : dezimalDe(g, 1); }
+// Zusatzzeile im Ablesefeld, etwa „Für 34 g: 3 Klicks gröber, eingerechnet“
+function zuschlagText(meine, zuschlag) {
+  const n = Math.abs(zuschlag);
+  return "Für " + mengeAnzeigen(meine) + " g: " + n + (n === 1 ? " Klick " : " Klicks ") +
+    (zuschlag > 0 ? "gröber" : "feiner") + ", eingerechnet";
+}
+// Teile des Chips im Ablesefeld, nur die ungleich 0. Ohne Zuschlag und Korrektur: leer.
+function chipTeile(basis, zuschlag, korrektur) {
+  if (zuschlag === 0 && korrektur === 0) return [];
+  const teile = [["Umrechnung", notation(basis)]];
+  if (zuschlag !== 0) teile.push(["Menge", vorzeichen(zuschlag)]);
+  if (korrektur !== 0) teile.push(["deine Korrektur", vorzeichen(korrektur)]);
+  return teile;
+}
 function verhaeltnis(kaffee, wasser) { return "1 : " + dezimalDe(wasser / kaffee, 1); }
 function grobProStufe(m) { return Math.round(K_JE_COMANDANTE * 0.5 * m.schritt / m.faktor); }
 // Adresse der Türchenseite bei 19grams für ein Datum. Nur 1. bis 24. Dezember 2026, sonst null.
@@ -720,11 +797,62 @@ function tuerchenAdresse(datum) {
     $("ring").setAttribute("aria-label", "Einstellring der K-Ultra, Zeiger auf " + notation(k) + (u > 0 ? ", plus " + u + (u === 1 ? " Umdrehung" : " Umdrehungen") : ""));
   }
 
+  // ---------- Mengen lesen: Rezept und eigene Kaffeemenge (werden nicht gespeichert) ----------
+  // Rezept unlesbar oder Kaffee nicht größer 0: kein Aufguss.
+  // Eigene Menge leer, unlesbar oder 0: es gilt die Rezeptmenge, Zuschlag 0.
+  // Der Zuschlag hängt nur an den beiden Kaffeemengen, nicht am Wasser.
+  function mengenLesen() {
+    const kaffee = zahlLesen($("dosis-kaffee").value);
+    const wasser = zahlLesen($("dosis-wasser").value);
+    const meine = zahlLesen($("dosis-meine").value);
+    const kaffeeOk = kaffee !== null && kaffee > 0;
+    const rezeptOk = kaffeeOk && wasser !== null;
+    const mengeOk = meine !== null && meine > 0;
+    return {
+      kaffee: kaffee, wasser: wasser, meine: meine, rezeptOk: rezeptOk, mengeOk: mengeOk,
+      menge: mengeOk ? meine : kaffee,
+      zuschlag: kaffeeOk && mengeOk ? mengenZuschlag(kaffee, meine) : 0
+    };
+  }
+  // Hinweis zur Menge und Zustand der Schnelltasten
+  function mengeZeigen(e) {
+    const h = $("hinweis-menge");
+    if (!e.mengeOk) {
+      h.className = "hinweis ruhig";
+      h.textContent = $("dosis-meine").value.trim() === ""
+        ? "Ohne eigene Kaffeemenge gilt die Rezeptmenge, ohne Zuschlag."
+        : "Diese Kaffeemenge kann ich nicht lesen. Es gilt die Rezeptmenge, ohne Zuschlag.";
+      h.hidden = false;
+    } else if (e.meine > MENGE_MAX) {
+      h.className = "hinweis";
+      h.textContent = "Über " + MENGE_MAX + " g ist für einen Durchgang nicht vorgesehen. Gerechnet wird trotzdem.";
+      h.hidden = false;
+    } else h.hidden = true;
+    $("menge-schnell").querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", e.meine === Number(b.dataset.gramm) ? "true" : "false");
+    });
+  }
+  // Chip im Ablesefeld aus den Teilen ungleich 0 aufbauen, Zahlen in Monospace
+  function chipZeigen(teile) {
+    const chip = $("ergebnis-korr");
+    chip.textContent = "";
+    chip.hidden = teile.length === 0;
+    teile.forEach(function (teil, i) {
+      chip.appendChild(document.createTextNode((i > 0 ? ", " : "") + teil[0] + " "));
+      const zahl = document.createElement("span");
+      zahl.className = "zahl";
+      zahl.textContent = teil[1];
+      chip.appendChild(zahl);
+    });
+  }
+
   // ---------- Ergebnis darstellen ----------
   function rechnenUndZeigen() {
     const m = MUEHLEN[zustand.muehle];
     const wert = zahlLesen($("wert").value);
+    const mengen = mengenLesen();
     $("wert-einheit").textContent = m.einheit;
+    mengeZeigen(mengen);
 
     const grob = $("hinweis-grob");
     if (zustand.muehle === "encore" || zustand.muehle === "hario") {
@@ -744,12 +872,13 @@ function tuerchenAdresse(datum) {
       $("ergebnis-voll").hidden = true;
       $("ergebnis-leer").hidden = false;
       $("ergebnis-klartext").textContent = "Sobald ein Wert dasteht, siehst du hier die Einstellung.";
+      $("ergebnis-menge").hidden = true;
       $("ergebnis-fuss").hidden = true;
       ringZeigen(null);
       return;
     }
     leer.hidden = true;
-    const r = umrechnen(zustand.muehle, wert, zustand.korrektur);
+    const r = umrechnen(zustand.muehle, wert, zustand.korrektur, mengen.zuschlag);
     if (!r.imBereich) {
       bereich.hidden = false;
       const einh = m.einheit ? " " + m.einheit : "";
@@ -765,12 +894,10 @@ function tuerchenAdresse(datum) {
     $("ergebnis-klicks").textContent = String(r.k);
     $("ergebnis-klartext").textContent = klartext(r.k);
     $("ergebnis-bereich").textContent = notation(r.von) + " bis " + notation(r.bis);
-    const chip = $("ergebnis-korr");
-    if (zustand.korrektur !== 0) {
-      chip.hidden = false;
-      $("ergebnis-basis").textContent = notation(r.basis);
-      $("ergebnis-korr-wert").textContent = vorzeichen(zustand.korrektur);
-    } else chip.hidden = true;
+    const mengenZeile = $("ergebnis-menge");
+    mengenZeile.hidden = r.zuschlag === 0;
+    if (r.zuschlag !== 0) mengenZeile.textContent = zuschlagText(mengen.meine, r.zuschlag);
+    chipZeigen(chipTeile(r.basis, r.zuschlag, zustand.korrektur));
     ringZeigen(r.k, r.von, r.bis);
   }
 
@@ -858,21 +985,36 @@ function tuerchenAdresse(datum) {
     merkenSchreiben();
   }
 
-  // ---------- Dosis ----------
+  // ---------- Rezept und Aufguss ----------
   function dosisRechnen() {
-    const kaffee = zahlLesen($("dosis-kaffee").value);
-    const wasser = zahlLesen($("dosis-wasser").value);
-    const meine = zahlLesen($("dosis-meine").value);
-    ["16", "19"].forEach(function (g) {
-      $("dosis-" + g).setAttribute("aria-pressed", meine === Number(g) ? "true" : "false");
-    });
-    if (kaffee === null || wasser === null || meine === null || kaffee <= 0) {
+    const e = mengenLesen();
+    if (!e.rezeptOk) {
       $("dosis-ergebnis").textContent = "bitte Mengen eintragen";
       $("dosis-verhaeltnis").textContent = "offen";
+      $("aufguss").hidden = true;
       return;
     }
-    $("dosis-ergebnis").textContent = wasserFuer(kaffee, wasser, meine) + " g";
-    $("dosis-verhaeltnis").textContent = verhaeltnis(kaffee, wasser);
+    const plan = aufgussPlan(e.kaffee, e.wasser, e.menge);
+    $("dosis-ergebnis").textContent = plan.ende + " g";
+    $("dosis-verhaeltnis").textContent = verhaeltnis(e.kaffee, e.wasser);
+    $("aufguss-menge").textContent = mengeAnzeigen(e.menge);
+    $("aufguss-bloom").textContent = plan.bloom + " g";
+    $("aufguss-mitte").textContent = plan.mitte + " g";
+    $("aufguss-ende").textContent = plan.ende + " g";
+    $("aufguss").hidden = false;
+  }
+  // Menge oder Rezept geändert: Mahlgrad und Aufguss neu rechnen. Nichts wird gespeichert.
+  function mengeGeaendert() {
+    rechnenUndZeigen();
+    dosisRechnen();
+  }
+  // Minus- und Plus-Taste am Mengenfeld. Leer oder unlesbar: Rezeptmenge (ohne lesbares Rezept 16 g).
+  function mengeTaste(richtung) {
+    const e = mengenLesen();
+    const rezeptMenge = e.rezeptOk ? e.kaffee : 16;
+    const neu = e.mengeOk ? mengeNachTaste(e.meine, richtung) : rezeptMenge;
+    $("dosis-meine").value = mengeAnzeigen(neu);
+    mengeGeaendert();
   }
 
   // ---------- Rechtstexte: Escape schließt das offene Overlay (Ergänzung zum Zurück-Link) ----------
@@ -899,6 +1041,8 @@ function tuerchenAdresse(datum) {
   // Fehlt die Korrektur oder ist sie keine ganze Zahl, gilt 0.
   zustand.korrektur = korrekturValidieren(gemerkt ? gemerkt.korrektur : 0);
   $("muehle").value = zustand.muehle;
+  // Die Kaffeemenge wird nicht gespeichert: Jeder Besuch startet bei der Rezeptmenge, damit kein alter Zuschlag im Ergebnis steckt.
+  $("dosis-meine").value = $("dosis-meine").defaultValue;
   status(speicherVerfuegbar() ? "gespeichert" : "unmoeglich");
 
   $("eingabe-form").addEventListener("submit", function (e) { e.preventDefault(); $("wert").blur(); });
@@ -919,9 +1063,11 @@ function tuerchenAdresse(datum) {
   $("korr-grob3").addEventListener("click", function () { korrekturAendern(3); });
   $("korr-reset").addEventListener("click", resetKlick);
 
-  ["dosis-kaffee", "dosis-wasser", "dosis-meine"].forEach(function (id) { $(id).addEventListener("input", dosisRechnen); });
-  ["16", "19"].forEach(function (g) {
-    $("dosis-" + g).addEventListener("click", function () { $("dosis-meine").value = g; dosisRechnen(); });
+  ["dosis-kaffee", "dosis-wasser", "dosis-meine"].forEach(function (id) { $(id).addEventListener("input", mengeGeaendert); });
+  $("menge-minus").addEventListener("click", function () { mengeTaste(-1); });
+  $("menge-plus").addEventListener("click", function () { mengeTaste(1); });
+  $("menge-schnell").querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () { $("dosis-meine").value = b.dataset.gramm; mengeGeaendert(); });
   });
 
   // ---------- Link zum heutigen Türchen: nur ein Link, die Seite ruft bei 19grams nichts ab ----------

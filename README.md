@@ -9,8 +9,9 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 - Du tippst den Wert deiner Referenzmühle von der 19grams-Türchenseite ein. Unterstützt sind Comandante mit Red Clix (empfohlen), Comandante C40 MK4, Varia VS3 Gen 2, Baratza Encore ESP und Hario Mini-Slim+.
 - Die Seite zeigt die K-Ultra-Einstellung in der Schreibweise Zahl.Klick. Beispiel: 7.8 heißt Ring auf 7 plus 8 Klicks, 100 Klicks je Umdrehung. Dazu gibt es einen Streubereich.
 - Passt der eingetippte Wert nicht zur gewählten Mühle, aber zu einer anderen (etwa 24 bei Red Clix statt bei der C40), bietet die Seite das Umstellen an und schwächt das Ergebnis solange ab.
-- Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten.
-- Ein kleiner Dosis-Rechner liefert die passende Wassermenge, voreingestellt ist das Grundrezept des Kalenders (16 g auf 255 g).
+- Du wählst deine Kaffeemenge (Schritt 1 g, Tasten von 10 bis 35 g, Schnelltasten 16, 19 und 34 g). Weicht sie von der Rezeptmenge ab, rechnet die Seite einen Mengen-Zuschlag in den Mahlgrad ein und weist ihn aus. Die Menge wird nicht gespeichert, jeder Besuch startet bei der Rezeptmenge.
+- Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten. Die Korrektur gilt für alle Mengen, geeicht wird am besten mit der Rezeptmenge.
+- Der Block „Rezept und Aufguss“ nimmt Kaffee- und Wassermenge aus dem Tagesrezept (voreingestellt das Grundrezept des Kalenders, 16 g auf 255 g) und liefert für deine Menge die Wassermenge und einen Aufguss-Plan mit drei Schritten nach dem Grundschema des Kalenders.
 - Im Dezember 2026 steht im Kopf ein Link zur Türchenseite des Tages bei 19grams. Die Seite ruft dort nichts ab, der Link wird erst beim Anklicken geöffnet.
 - Nur Filter, kein Espresso.
 
@@ -24,13 +25,31 @@ Comandante = 24 + 0,5 × (Tageszahl − 7)
 K-Ultra-Klicks = round(2,9 × Comandante)
 ```
 
+Dazu kommen der Mengen-Zuschlag und die persönliche Korrektur. Der Zuschlag ist 1 K-Ultra-Klick je 3 g Abweichung von der Rezeptmenge, symmetrisch gerundet (Hälften weg von null). Bei 16 g im Rezept: 10 bis 11 g ergeben −2, 12 bis 14 g −1, 15 bis 17 g 0, 18 bis 20 g +1, 21 bis 23 g +2, 24 bis 26 g +3, 27 bis 29 g +4, 30 bis 32 g +5, 33 bis 35 g +6.
+
+```
+Zuschlag = round((meine Menge − Rezeptmenge) / 3)
+Einstellung = K-Ultra-Klicks + Zuschlag + Korrektur
+```
+
+Der Aufguss-Plan folgt dem Grundschema des Kalenders, alle Wassermengen auf 5 g gerundet:
+
+```
+Endmenge  = meine Menge × Wasser / Kaffee (laut Rezept)
+0:00  doppelte Kaffeemenge aufgießen
+0:45  auffüllen bis Endmenge × 150 / 255
+1:15  auffüllen bis Endmenge
+```
+
 Die Rechenfunktionen stehen in `index.html` gebündelt zwischen den Markern `REIN-START` und `REIN-ENDE`.
 
 ## Herkunft der Werte
 
 Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Ausgangswert 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds). Nach eigenen Messungen an einer K-Ultra ist der Faktor am 04.12.2026 auf 2,9 gesenkt.
 
-Beides sind Erfahrungswerte, keine Herstellerangaben. Der Wert ist ein Startpunkt, kein Gesetz. Wer die eigene Mühle kennt, korrigiert nach dem ersten Brühen.
+Der Mengen-Zuschlag ist ein vorläufiger eigener Erfahrungswert vom 06.12.2026, gestützt auf einen einzelnen Brühgang: Türchen 6, Red Clix 52, mit 35 g Kaffee auf rund 560 g Wasser nur 2 Klicks gröber als der Startwert gemahlen. Bis zum Abreißen des Strahls dauerte es 3:30 bis 3:40 Minuten, 15 bis 25 Sekunden über dem Zielfenster. Die zuerst angesetzte Regel von 1 Klick je 6 g (bei 35 g also +3) reicht damit nicht. 1 Klick je 3 g (bei 35 g +6) ist bewusst moderat gewählt und wird nach weiteren Messpunkten neu gerechnet. Mengen zwischen 20 und 30 g sind ungeprüft. Auf der Türchenseite ändert sich der Mahlgrad-Startwert mit der Menge nicht, 19grams rät nur allgemein zu einer Spur gröber bei mehr und einer Spur feiner bei weniger Kaffee. Der Zuschlag zählt also nichts doppelt. Zeiten und Aufteilung des Aufguss-Plans sind Eckwerte des Grundrezepts, an Türchen 6 geprüft.
+
+Das alles sind Erfahrungswerte, keine Herstellerangaben. Der Wert ist ein Startpunkt, kein Gesetz. Wer die eigene Mühle kennt, korrigiert nach dem ersten Brühen.
 
 An einer K-Ultra geprüft (Dezember 2026): Mit dem Faktor 3,3 lag die Brühzeit bei Red Clix 47 und 50 ohne Korrektur jeweils bei 2:15 Minuten, also unter dem Zielfenster. Der Faktor ist deshalb auf 2,9 gesenkt. Die Bestätigung mit dem neuen Wert steht noch aus. Grundlage sind eine Mühle und zwei Messpunkte, andere Bereiche der Skala sind nicht geprüft.
 
@@ -38,7 +57,7 @@ An einer K-Ultra geprüft (Dezember 2026): Mit dem Faktor 3,3 lag die Brühzeit 
 
 - Eine einzige `index.html`, kein Build-Schritt, kein Backend.
 - Kein Tracking, keine externen Ressourcen zur Laufzeit. Die Schrift liegt lokal in `fonts/`.
-- Mühle, Wert und Korrektur liegen nur im localStorage des eigenen Browsers, also je Gerät. Nichts verlässt das Gerät.
+- Mühle, Wert und Korrektur liegen nur im localStorage des eigenen Browsers, also je Gerät. Nichts verlässt das Gerät. Die Kaffeemenge wird nicht gespeichert.
 - Hell und dunkel nach Systemeinstellung.
 - Lokal ansehen: `python3 -m http.server` im Projektordner, dann `http://localhost:8000` öffnen.
 
@@ -54,6 +73,6 @@ Nicht von der MIT-Lizenz erfasst:
 
 - Die Schrift IBM Plex (Sans und Mono) von IBM steht unter der SIL Open Font License 1.1. Die Dateien liegen als unveränderte Originale vor, der Lizenztext steht in `fonts/LICENSE.txt`.
 - Marken- und Produktnamen Dritter (19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza, Hario) gehören ihren Inhabern und werden nur beschreibend genannt.
-- Die Inhalte der verlinkten Türchenseiten (Rezepte, Texte, Bilder) gehören 19grams. Der Konverter setzt nur einen Link auf die Seite des Tages und übernimmt nichts davon. Das Adressmuster ist beobachtet, keine Zusage von 19grams.
+- Die Inhalte der verlinkten Türchenseiten (Rezepte, Texte, Bilder) gehören 19grams. Der Konverter setzt nur einen Link auf die Seite des Tages und übernimmt keine Texte und Bilder. Übernommen sind nur Eckwerte des Grundrezepts als Voreinstellung (Mengen, Zeiten, Aufteilung der Aufgüsse), in eigenen Worten wiedergegeben. Das Adressmuster ist beobachtet, keine Zusage von 19grams.
 
 Dies ist ein privates Projekt ohne Verbindung zu diesen Unternehmen.
