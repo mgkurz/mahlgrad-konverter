@@ -1,12 +1,12 @@
 # Status
 
-**Wiedereinstieg (06.12.2026):** Kaffeemenge bis 35 g mit Mengen-Zuschlag und Aufguss-Plan ist lokal gebaut. Der Zuschlag steht vorläufig auf 1 Klick je 3 g Abweichung von der Rezeptmenge (35 g gleich +6). Am 07.12. zuerst einen Brühgang mit 16 g ohne Korrektur bis zum Abreißen des Strahls stoppen, danach den Zuschlag neu rechnen. Push erst nach Martins Ja, er geht sofort live. Offen: Entscheidung zur Postanschrift im Impressum.
+**Wiedereinstieg (06.12.2026):** Kaffeemenge bis 35 g mit Mengen-Zuschlag und Aufguss-Plan ist seit 06.12.2026 veröffentlicht. Der Zuschlag steht vorläufig auf 1 Klick je 3 g Abweichung von der Rezeptmenge (35 g gleich +6). Am 07.12. zuerst einen Brühgang mit 16 g ohne Korrektur bis zum Abreißen des Strahls stoppen, danach den Zuschlag neu rechnen. Offen: Entscheidung zur Postanschrift im Impressum.
 
 ## Stand
 
 Version 1 ist am 01.12.2026 als GitHub Page veröffentlicht, hervorgegangen aus einem privaten Prototyp. Mit dem Faktor 3,3 lief der Kaffee an der eigenen Mühle zu schnell durch, seit 04.12.2026 gilt der Faktor 2,9. Die Bestätigung durch einen Brühgang mit dem neuen Wert steht aus.
 
-Seit 06.12.2026 (lokal, noch nicht veröffentlicht): Die eigene Kaffeemenge steht im Hauptformular und ändert den Mahlgrad über den Mengen-Zuschlag. Der Seitenblock heißt „Rezept und Aufguss“ und zeigt Wassermenge und Aufguss-Plan für die eigene Menge. Die Menge wird nicht gespeichert.
+Seit 06.12.2026: Die eigene Kaffeemenge steht im Hauptformular und ändert den Mahlgrad über den Mengen-Zuschlag. Der Seitenblock heißt „Rezept und Aufguss“ und zeigt Wassermenge und Aufguss-Plan für die eigene Menge. Die Menge wird nicht gespeichert.
 
 ## Befunde
 
