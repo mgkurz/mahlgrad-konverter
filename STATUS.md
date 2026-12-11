@@ -46,7 +46,7 @@ Seit 06.12.2026: Die eigene Kaffeemenge steht im Hauptformular und ändert den M
   - Steigung: von der Mitte aus 61 und 65 (63 Klicks, rund 2:40) bis 74 sind es rund 30 Sekunden für 11 Klicks, knapp 3 Sekunden je Klick. Das passt zu Türchen 7.
   - Deutung: Der Startwert von 19grams ist für die eigene Mühle und Gießtechnik zu grob. Der Konverterwert mit Faktor 2,6 liegt im Zielfenster, im unteren Drittel. Erste Stütze für 2,6 durch einen Brühgang, an einem einzelnen Kaffee. Keine Änderung am Rechenweg.
   - Nicht notiert: Zeitpunkt „Endmenge erreicht“ und Übergang des Strahls in Tropfen.
-- 11.12.2026, Entscheidung Martin: Faktor von 2,6 auf 2,7. Mengen-Zuschlag unverändert. Die Startwerte liegen zwischen Red Clix 44 und 54 rund 2 bis 3 Klicks gröber, Red Clix 46 ergibt 62 (vorher 60), Red Clix 52 ergibt 70 (vorher 68), mit 35 g 83 statt 81.
+- 11.12.2026, Entscheidung Martin, vorläufig: Faktor von 2,6 auf 2,7. Grund: Der Geschmack war bei kürzerer Brühzeit minimal besser. Martin ist noch unentschlossen. Damit steht eigentlich das Eichziel zur Frage (bisher Fenstermitte 2:45 bis 2:50), nicht nur der Faktor. Mengen-Zuschlag unverändert. Die Startwerte liegen zwischen Red Clix 44 und 54 rund 2 bis 3 Klicks gröber, Red Clix 46 ergibt 62 (vorher 60), Red Clix 52 ergibt 70 (vorher 68), mit 35 g 83 statt 81.
 - 11.12.2026, Beobachtung Martin: Das Ende des Durchlaufs zieht sich manchmal lange, obwohl es unten schon länger nur tropft. Mögliche Ursache ist Feinstaub, der das Filterpapier zusetzt. Deshalb zusätzlich den Übergang des Strahls in Tropfen notieren: Am 07.12. lagen 12 Sekunden zwischen diesem Punkt und dem trockenen Kaffeebett, deutlich mehr spricht für Zusetzen.
 
 ## Offen
@@ -54,6 +54,7 @@ Seit 06.12.2026: Die eigene Kaffeemenge steht im Hauptformular und ändert den M
 - Tageswert (Red Clix) von Türchen 9 nachtragen. Bei Türchen 11 klären, warum der Konverter bei Martin 61 statt 60 zeigt (Korrektur oder Menge).
 - Steigung prüfen: ein Brühgang bei einem Tageswert unter Red Clix 44 oder über 54. Erst dort unterscheiden sich reiner Faktor und das Modell Anker plus Steigung (0,75 je Red-Clix-Klick) messbar. Ein Wechsel des Rechenwegs braucht Martins Entscheidung.
 - Streuung messen: derselbe Kaffee zweimal mit derselben Einstellung.
+- Faktor 2,7 entscheiden: derselbe Kaffee, zwei Brühgänge rund 5 Klicks auseinander, nur der Geschmack zählt. 2 Klicks Unterschied (2,6 gegen 2,7) liegen in der Streuung. Schmeckt der gröbere wieder besser, bleibt 2,7 und das Eichziel rückt in Richtung 2:30 bis 2:40.
 
 - Türchen 7: nächster Brühgang mit 6.2 (62 Klicks), 16 g, sonst alles gleich. Erwartung rund 2:45 bis zum trockenen Kaffeebett.
 - Testbrühgang Faktor 2,6: Türchen 6, Red Clix 52, 16 g auf 255 g, Mühle auf 6.8, ohne Korrektur. Notieren: Endmenge erreicht, Kaffeebett trocken, Geschmack, tatsächliche Wassermenge. Im Fenster und weder sauer noch bitter stützt 2,6, unter 2:30 oder sauer heißt noch zu grob, über 3:15 oder bitter heißt zu fein. Ersatz: Türchen 4 mit 6.5.
