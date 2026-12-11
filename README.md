@@ -17,12 +17,12 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 
 ## Rechenweg
 
-19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Der Konverter rechnet aus dem eingegebenen Wert auf den Comandante-Wert zurück und multipliziert mit dem Faktor 2,6 K-Ultra-Klicks je Comandante-Klick. Solche Umrechnungen streuen um etwa 5 Klicks, deshalb zeigt die Seite einen Bereich. Herstellerangaben in Mikrometern taugen nicht zur Umrechnung, weil die Hersteller Unterschiedliches messen.
+19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Der Konverter rechnet aus dem eingegebenen Wert auf den Comandante-Wert zurück und multipliziert mit dem Faktor 2,7 K-Ultra-Klicks je Comandante-Klick. Solche Umrechnungen streuen um etwa 5 Klicks, deshalb zeigt die Seite einen Bereich. Herstellerangaben in Mikrometern taugen nicht zur Umrechnung, weil die Hersteller Unterschiedliches messen.
 
 ```
 Tageszahl = 7 + (Wert − Anker) / Faktor
 Comandante = 24 + 0,5 × (Tageszahl − 7)
-K-Ultra-Klicks = round(2,6 × Comandante)
+K-Ultra-Klicks = round(2,7 × Comandante)
 ```
 
 Dazu kommen der Mengen-Zuschlag und die persönliche Korrektur. Der Zuschlag ist 1 K-Ultra-Klick je 1,5 g Abweichung von der Rezeptmenge, symmetrisch gerundet (Hälften weg von null). Bei 16 g im Rezept: 10 g ergeben −4, 11 bis 12 g −3, 13 g −2, 14 bis 15 g −1, 16 g 0, 17 bis 18 g +1, 19 g +2, 20 bis 21 g +3, 22 g +4, 23 bis 24 g +5, 25 g +6, 26 bis 27 g +7, 28 g +8, 29 bis 30 g +9, 31 g +10, 32 bis 33 g +11, 34 g +12, 35 g +13.
@@ -45,13 +45,13 @@ Die Rechenfunktionen stehen in `index.html` gebündelt zwischen den Markern `REI
 
 ## Herkunft der Werte
 
-Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Ausgangswert 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds). Nach eigenen Messungen an einer K-Ultra ist der Faktor am 04.12.2026 auf 2,9 und am 07.12.2026 auf 2,6 gesenkt.
+Die Mühlenparameter (Anker und Faktor je Mühle) sind aus den Startwerten abgeleitet, die 19grams im Filter-Adventskalender 2026 öffentlich nennt. Der Ausgangswert 3,3 stammt aus dem Vergleich frei zugänglicher Praxistabellen (Barista Guide, Honest Coffee Guide, Coffee Chronicler, Homegrounds). Nach eigenen Messungen an einer K-Ultra ist der Faktor am 04.12.2026 auf 2,9 und am 07.12.2026 auf 2,6 gesenkt. Am 11.12.2026 ist er auf 2,7 angehoben.
 
-Der Mengen-Zuschlag ist ein vorläufiger eigener Erfahrungswert vom 06.12.2026, gestützt auf einen einzelnen Brühgang: Türchen 6, Red Clix 52, mit 35 g Kaffee auf rund 560 g Wasser nur 2 Klicks gröber als der Startwert gemahlen. Bis zum Abreißen des Strahls dauerte es 3:30 bis 3:40 Minuten, 15 bis 25 Sekunden über dem Zielfenster. Die zuerst angesetzte Regel von 1 Klick je 6 g (bei 35 g also +3) reicht damit nicht. Danach galt 1 Klick je 3 g (bei 35 g +6). Seit 07.12.2026 gilt 1 Klick je 1,5 g (bei 35 g +13): Der Faktor ist auf 2,6 gesenkt, die Startwerte liegen rund 7 Klicks feiner, und der stärkere Zuschlag hält den Wert für 35 g gleich (8.1 bei Red Clix 52). Ein Brühgang mit diesem Wert steht aus. Mengen zwischen 20 und 30 g sind ungeprüft. Auf der Türchenseite ändert sich der Mahlgrad-Startwert mit der Menge nicht, 19grams rät nur allgemein zu einer Spur gröber bei mehr und einer Spur feiner bei weniger Kaffee. Der Zuschlag zählt also nichts doppelt. Zeiten und Aufteilung des Aufguss-Plans sind Eckwerte des Grundrezepts, an Türchen 6 geprüft.
+Der Mengen-Zuschlag ist ein vorläufiger eigener Erfahrungswert vom 06.12.2026, gestützt auf einen einzelnen Brühgang: Türchen 6, Red Clix 52, mit 35 g Kaffee auf rund 560 g Wasser nur 2 Klicks gröber als der Startwert gemahlen. Bis zum Abreißen des Strahls dauerte es 3:30 bis 3:40 Minuten, 15 bis 25 Sekunden über dem Zielfenster. Die zuerst angesetzte Regel von 1 Klick je 6 g (bei 35 g also +3) reicht damit nicht. Danach galt 1 Klick je 3 g (bei 35 g +6). Seit 07.12.2026 gilt 1 Klick je 1,5 g (bei 35 g +13): Der Faktor war auf 2,6 gesenkt, die Startwerte lagen rund 7 Klicks feiner, und der stärkere Zuschlag hielt den Wert für 35 g gleich (8.1 bei Red Clix 52). Mit dem Faktor 2,7 (seit 11.12.2026) ergibt Red Clix 52 bei 35 g den Wert 8.3. Ein Brühgang mit 35 g steht aus. Mengen zwischen 20 und 30 g sind ungeprüft. Auf der Türchenseite ändert sich der Mahlgrad-Startwert mit der Menge nicht, 19grams rät nur allgemein zu einer Spur gröber bei mehr und einer Spur feiner bei weniger Kaffee. Der Zuschlag zählt also nichts doppelt. Zeiten und Aufteilung des Aufguss-Plans sind Eckwerte des Grundrezepts, an Türchen 6 geprüft.
 
 Das alles sind Erfahrungswerte, keine Herstellerangaben. Der Wert ist ein Startpunkt, kein Gesetz. Wer die eigene Mühle kennt, korrigiert nach dem ersten Brühen.
 
-An einer K-Ultra geprüft (Dezember 2026): Mit dem Faktor 3,3 lag die Brühzeit bei Red Clix 47 und 50 ohne Korrektur jeweils bei 2:15 Minuten, also unter dem Zielfenster. Mit 2,9 liefen zwei Kaffees mit Red Clix 50 in 2:12 und 2:36 Minuten durch, einer unter dem Fenster, einer im unteren Drittel, beide eher sauer. Der Faktor ist deshalb auf 2,6 gesenkt. Die Bestätigung mit dem neuen Wert steht noch aus. Grundlage sind eine Mühle und wenige Messpunkte, andere Bereiche der Skala sind nicht geprüft.
+An einer K-Ultra geprüft (Dezember 2026): Mit dem Faktor 3,3 lag die Brühzeit bei Red Clix 47 und 50 ohne Korrektur jeweils bei 2:15 Minuten, also unter dem Zielfenster. Mit 2,9 liefen zwei Kaffees mit Red Clix 50 in 2:12 und 2:36 Minuten durch, einer unter dem Fenster, einer im unteren Drittel, beide eher sauer. Der Faktor wurde deshalb auf 2,6 gesenkt. Am 11.12.2026 liefen mit einem Kaffee (Red Clix 46) 61 und 65 Klicks in 2:35 und 2:46 Minuten durch, im Zielfenster, der Startwert von 19grams mit 74 Klicks in 2:10. Seit 11.12.2026 gilt 2,7. Grundlage sind eine Mühle und wenige Messpunkte, andere Bereiche der Skala sind nicht geprüft.
 
 ## Technik und Datenschutz
 

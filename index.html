@@ -493,8 +493,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
     <summary>Hinweise zur Umrechnung</summary>
     <ul>
       <li><strong>Startwert, kein Gesetz.</strong> Jede Mühle mahlt etwas anders, die Uhr hat das letzte Wort.</li>
-      <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Faktor 2,6 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen ergeben rund 3,3, damit lief der Kaffee an einer K-Ultra aber zu schnell durch. Solche Werte streuen um etwa 5 Klicks, deshalb der Bereich.</li>
-      <li><strong>Geändert am 07.12.2026.</strong> Der Faktor ist von 2,9 auf 2,6 gesenkt, die Startwerte liegen rund 7 Klicks feiner. Bis 04.12.2026 galt 3,3. Der Mengen-Zuschlag ist dafür stärker, bei 35 g bleibt der Wert gleich. Hast du schon eine Korrektur gespeichert, setz sie zurück und brüh einmal neu.</li>
+      <li><strong>So gerechnet.</strong> 19grams leitet alle Mühlenwerte aus einer Tageszahl ab. Daraus wird der Comandante-Wert zurückgerechnet und mit dem Faktor 2,7 K-Ultra-Klicks je Comandante-Klick umgerechnet. Praxistabellen ergeben rund 3,3, damit lief der Kaffee an einer K-Ultra aber zu schnell durch. Solche Werte streuen um etwa 5 Klicks, deshalb der Bereich.</li>
+      <li><strong>Geändert am 11.12.2026.</strong> Der Faktor ist von 2,6 auf 2,7 angehoben, die Startwerte liegen 2 bis 3 Klicks gröber. Bis 07.12.2026 galt 2,9, bis 04.12.2026 3,3. Hast du schon eine Korrektur gespeichert, setz sie zurück und brüh einmal neu.</li>
       <li><strong>Andere Menge.</strong> Weicht deine Kaffeemenge von der Rezeptmenge ab, rechnet der Konverter 1 Klick je 1,5 g Abweichung ein, gerundet. Mehr Kaffee heißt gröber, weniger feiner. Bei 16 g im Rezept sind das 4 Klicks feiner für 10 g, 3 Klicks gröber für 20 g, 6 Klicks für 25 g, 9 für 30 g und 13 für 35 g. 19grams selbst rät bei mehr Kaffee nur zu einer Spur gröber, bei weniger zu einer Spur feiner. Die Regel ist ein vorläufiger eigener Erfahrungswert aus einem einzelnen Brühgang mit 35 g.</li>
       <li><strong>Nullpunkt.</strong> Null ist die Stelle, an der die Kurbel beim Zudrehen Widerstand bekommt, nicht ganz fest zugedreht. Prüf einmal, ob der Zeiger dort auf 0 steht. Eine Abweichung fängt die Korrektur auf.</li>
       <li><strong>Größenordnung.</strong> Die Startwerte des Kalenders liegen meist zwischen 6.5 und 8. Höhere Zahl heißt gröber.</li>
@@ -565,7 +565,8 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
 // ===== REIN-START (reine Rechenfunktionen, ohne DOM) =====
 // K-Ultra-Klicks je Comandante-Klick (C40). Praxistabellen ergeben rund 3,3.
 // Nach eigenen Messungen an einer K-Ultra am 04.12.2026 auf 2,9 und am 07.12.2026 auf 2,6 gesenkt, der Kaffee lief jeweils zu schnell durch.
-const K_JE_COMANDANTE = 2.6;
+// Am 11.12.2026 auf 2,7 angehoben.
+const K_JE_COMANDANTE = 2.7;
 const MUEHLEN = {
   redclix: { name: "Comandante Red Clix (empfohlen)", anker: 48, faktor: 1, schritt: 1, min: 40, max: 64, einheit: "Klicks", beispiel: 47 },
   c40:     { name: "Comandante C40 MK4", anker: 24, faktor: 0.5, schritt: 1, min: 20, max: 32, einheit: "Klicks", beispiel: 24 },
@@ -599,7 +600,8 @@ function passendeMuehlen(schluessel, wert) {
 // Kaffeemenge: Zuschlag in K-Ultra-Klicks für Abweichungen von der Rezeptmenge.
 // Vorläufiger eigener Erfahrungswert, gestützt auf einen Brühgang mit 35 g am 06.12.2026.
 // Zuerst 6 g je Klick, mit 35 g lief der Kaffee damit deutlich zu langsam durch. Danach 3 g.
-// Seit 07.12.2026 1,5 g: Der Faktor ist auf 2,6 gesenkt, der stärkere Zuschlag hält den Wert für 35 g gleich.
+// Seit 07.12.2026 1,5 g: Der Faktor war auf 2,6 gesenkt, der stärkere Zuschlag hielt den Wert für 35 g gleich.
+// Mit Faktor 2,7 (seit 11.12.2026) liegt 35 g bei Red Clix 52 2 Klicks gröber (8.3 statt 8.1).
 const GRAMM_JE_ZUSCHLAGSKLICK = 1.5;
 const MENGE_MIN = 10;
 const MENGE_MAX = 35;

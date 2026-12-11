@@ -1,10 +1,10 @@
 # Status
 
-**Wiedereinstieg (07.12.2026):** Seit 07.12.2026 gelten Faktor 2,6 (vorher 2,9) und Mengen-Zuschlag 1 Klick je 1,5 g (vorher je 3 g), beides nach den Brühgängen mit Türchen 4 und 7 (Befunde vom 07.12.). Beides ist noch nicht durch einen Brühgang bestätigt. Nächster Schritt: Ergebnis des Testbrühgangs mit Türchen 6 (16 g, 6.8) eintragen und daran Faktor und Zuschlag prüfen. Stopppunkt ist das trockene Kaffeebett. Offen: Entscheidung zur Postanschrift im Impressum.
+**Wiedereinstieg (11.12.2026):** Es gelten Faktor 2,7 (seit 11.12.2026, vorher 2,6) und Mengen-Zuschlag 1 Klick je 1,5 g (seit 07.12.2026). Die Brühgänge mit Türchen 11 lagen mit 61 und 65 Klicks im Zielfenster (Befunde vom 11.12.), mit 2,7 ergibt der Konverter dort 62. Der Zuschlag ist weiter unbestätigt. 19grams führt die K-Ultra jetzt mit eigenem Startwert, der liegt 12 bis 14 Klicks gröber als der Konverter und lief im Test zu schnell durch. Nächster Schritt: Tageswert von Türchen 9 nachtragen und klären, warum der Konverter bei Red Clix 46 bei Martin 61 statt 60 zeigt, dann einen Brühgang bei einem Tageswert unter Red Clix 44 oder über 54, um die Steigung zu prüfen. Stopppunkt ist das trockene Kaffeebett. Offen: Entscheidung zur Postanschrift im Impressum.
 
 ## Stand
 
-Version 1 ist am 01.12.2026 als GitHub Page veröffentlicht, hervorgegangen aus einem privaten Prototyp. Mit dem Faktor 3,3 lief der Kaffee an der eigenen Mühle zu schnell durch, vom 04.12. bis 07.12.2026 galt der Faktor 2,9. Auch damit liefen zwei Kaffees zu schnell oder am unteren Rand des Zielfensters, seit 07.12.2026 gilt 2,6. Die Bestätigung durch einen Brühgang mit dem neuen Wert steht aus.
+Version 1 ist am 01.12.2026 als GitHub Page veröffentlicht, hervorgegangen aus einem privaten Prototyp. Mit dem Faktor 3,3 lief der Kaffee an der eigenen Mühle zu schnell durch, vom 04.12. bis 07.12.2026 galt der Faktor 2,9. Auch damit liefen zwei Kaffees zu schnell oder am unteren Rand des Zielfensters, vom 07.12. bis 11.12.2026 galt 2,6, seit 11.12.2026 gilt 2,7. Die Bestätigung durch einen Brühgang mit dem neuen Wert steht aus.
 
 Seit 06.12.2026: Die eigene Kaffeemenge steht im Hauptformular und ändert den Mahlgrad über den Mengen-Zuschlag. Der Seitenblock heißt „Rezept und Aufguss“ und zeigt Wassermenge und Aufguss-Plan für die eigene Menge. Die Menge wird nicht gespeichert. Seit 07.12.2026 beträgt der Zuschlag 1 Klick je 1,5 g Abweichung von der Rezeptmenge.
 
@@ -31,17 +31,38 @@ Seit 06.12.2026: Die eigene Kaffeemenge steht im Hauptformular und ändert den M
 - 07.12.2026, Türchen 4 erneut: Red Clix 50, Konverterwert 7.3 mit Faktor 2,9, ohne Korrektur, 16 g auf 270 g. 2:36 Minuten, im Zielfenster, unteres Drittel. Erwartet waren rund 2:55 bis zum trockenen Kaffeebett. Geschmack: vielleicht noch minimal zu sauer. Stopppunkt nicht bestätigt (Annahme: trockenes Kaffeebett). Gegenüber dem 04.12. (83 Klicks, 2:15 bis zum Abreißen des Strahls) sind das je nach Stopppunkt nur 1 bis 2 Sekunden je Klick, deutlich weniger als bei Türchen 7. Die Steigung hängt also vom Kaffee ab.
 - 07.12.2026, Entscheidung Martin: Faktor von 2,9 auf 2,6, Mengen-Zuschlag von 1 Klick je 3 g auf 1 Klick je 1,5 g, beides zusammen. Grundlage Faktor: Türchen 7 passt bei etwa 6.2 bis 6.4 (entspricht rund 2,5), Türchen 4 bei etwa 7.0 (rund 2,8), mit 2,6 ergibt Red Clix 50 jetzt 6.5. Erwartung: Türchen 7 etwa 2:36, Türchen 4 etwa 2:45 bis 3:00. Grundlage Zuschlag: Die Basis für große Mengen liegt mit 2,6 rund 7 Klicks feiner, mit +13 statt +6 bleibt Türchen 6 bei 35 g beim bisherigen Zielwert 8.1 (Basis 6.8). Der Zuschlag stützt sich weiter auf den einen Brühgang vom 06.12. Entschieden vor dem Testbrühgang mit Türchen 6.
 - 07.12.2026, Messregel: Stopppunkt ist ab jetzt das trockene Kaffeebett, weil eindeutiger. Es kam in der einen Beobachtung 12 Sekunden nach dem Übergang des Strahls in Tropfen (2:00 zu 2:12). Beim Vergleich mit älteren Messpunkten berücksichtigen. Zusätzlich notieren, wann die Endmenge erreicht ist: Die Spanne von dort bis zum trockenen Kaffeebett hängt als einziger Teil der Brühzeit vom Mahlgrad ab.
+- Türchen 9 (Datum des Brühgangs nicht notiert): 60 Klicks, 16 g, 2:38 Minuten, nicht ganz genau gestoppt. Tageswert nicht notiert.
+- 11.12.2026, Türchenseite 11 (ein Seitenaufruf im Browser, nichts ausgewählt, nichts gespeichert): 19grams führt die K-Ultra jetzt mit eigenem Startwert.
+  - Parameter der K-Ultra für Filter: Anker 75 Klicks bei der Tageszahl, bei der Red Clix 48 hat, dazu 0,75 K-Ultra-Klicks je Red-Clix-Klick, Bereich 53 bis 95. Für Espresso: Anker 33, gleiche Steigung, Bereich 24 bis 50. Der Nullpunkt ist wie in `docs/k-ultra-anleitung.md` definiert (erster Widerstand an der Kurbel).
+  - Weitere 1Zpresso-Mühlen für Filter (Anker, Steigung, Bereich): Q Air 55, 0,6, 36 bis 82. X-Pro und X-Ultra 115, 1, 80 bis 145. ZP6 Special 50, 0,7, 38 bis 70. J-Ultra ohne Startwert.
+  - Vergleich: Zwischen Red Clix 46 und 52 liegt 19grams 12 bis 14 Klicks gröber als der Konverter (Red Clix 48: 75 gegen 62). Die Steigung beträgt 1,5 K-Ultra-Klicks je Comandante-Klick, der Konverter rechnet mit 2,6.
+  - Der Konverter rechnet mit einem reinen Faktor, 19grams mit Anker plus Steigung. Zwischen Red Clix 46 und 50 ergibt beides mit dem eigenen Niveau fast dieselben Werte, die bisherigen Messpunkte können die Steigung also nicht prüfen. Bei Red Clix 56 wären es 73 gegen etwa 68 Klicks.
+  - Alle Mühlenwerte von 19grams stammen aus derselben Tageszahl. Eine andere Referenzmühle als Eingabe bringt keine zusätzliche Information.
+- 11.12.2026, Türchen 11, drei Brühgänge mit demselben Kaffee, je 16 g, Stopppunkt trockenes Kaffeebett:
+  - 61 Klicks: 2:35 Minuten.
+  - 65 Klicks: 2:46 Minuten, bei fast gleicher Brühtechnik. Gröber und trotzdem 11 Sekunden länger, das ist Streuung zwischen zwei Brühgängen. 4 Klicks Abstand lassen sich mit je einem Brühgang nicht auflösen.
+  - 74 Klicks (Startwert von 19grams für die K-Ultra): 2:10 Minuten, 20 Sekunden unter dem Zielfenster. 259 g Wasser statt 255 g. Geschmack: nicht sehr sauer.
+  - Tageswert Red Clix 46 (von Martin am 11.12. bestätigt). Der Rechenweg ergibt dafür 60 (23 × 2,6 = 59,8, lokal nachgerechnet, veröffentlichte Seite hat denselben Faktor). Martin sieht im Konverter 61. Vermutlich eine gespeicherte Korrektur von +1 oder eine eingestellte Menge von 17 g, noch zu klären.
+  - Steigung: von der Mitte aus 61 und 65 (63 Klicks, rund 2:40) bis 74 sind es rund 30 Sekunden für 11 Klicks, knapp 3 Sekunden je Klick. Das passt zu Türchen 7.
+  - Deutung: Der Startwert von 19grams ist für die eigene Mühle und Gießtechnik zu grob. Der Konverterwert mit Faktor 2,6 liegt im Zielfenster, im unteren Drittel. Erste Stütze für 2,6 durch einen Brühgang, an einem einzelnen Kaffee. Keine Änderung am Rechenweg.
+  - Nicht notiert: Zeitpunkt „Endmenge erreicht“ und Übergang des Strahls in Tropfen.
+- 11.12.2026, Entscheidung Martin: Faktor von 2,6 auf 2,7. Mengen-Zuschlag unverändert. Die Startwerte liegen zwischen Red Clix 44 und 54 rund 2 bis 3 Klicks gröber, Red Clix 46 ergibt 62 (vorher 60), Red Clix 52 ergibt 70 (vorher 68), mit 35 g 83 statt 81.
+- 11.12.2026, Beobachtung Martin: Das Ende des Durchlaufs zieht sich manchmal lange, obwohl es unten schon länger nur tropft. Mögliche Ursache ist Feinstaub, der das Filterpapier zusetzt. Deshalb zusätzlich den Übergang des Strahls in Tropfen notieren: Am 07.12. lagen 12 Sekunden zwischen diesem Punkt und dem trockenen Kaffeebett, deutlich mehr spricht für Zusetzen.
 
 ## Offen
+
+- Tageswert (Red Clix) von Türchen 9 nachtragen. Bei Türchen 11 klären, warum der Konverter bei Martin 61 statt 60 zeigt (Korrektur oder Menge).
+- Steigung prüfen: ein Brühgang bei einem Tageswert unter Red Clix 44 oder über 54. Erst dort unterscheiden sich reiner Faktor und das Modell Anker plus Steigung (0,75 je Red-Clix-Klick) messbar. Ein Wechsel des Rechenwegs braucht Martins Entscheidung.
+- Streuung messen: derselbe Kaffee zweimal mit derselben Einstellung.
 
 - Türchen 7: nächster Brühgang mit 6.2 (62 Klicks), 16 g, sonst alles gleich. Erwartung rund 2:45 bis zum trockenen Kaffeebett.
 - Testbrühgang Faktor 2,6: Türchen 6, Red Clix 52, 16 g auf 255 g, Mühle auf 6.8, ohne Korrektur. Notieren: Endmenge erreicht, Kaffeebett trocken, Geschmack, tatsächliche Wassermenge. Im Fenster und weder sauer noch bitter stützt 2,6, unter 2:30 oder sauer heißt noch zu grob, über 3:15 oder bitter heißt zu fein. Ersatz: Türchen 4 mit 6.5.
 - Mengen-Zuschlag prüfen: Das Ergebnis mit 16 g und der Brühgang mit 35 g vom 06.12. sind derselbe Kaffee. Daraus den Zuschlag nachrechnen, dann ein Brühgang mit 35 g und dem neuen Wert 8.1.
 - Zwischenmengen von 20 bis 30 g sind ungeprüft.
-- Den Faktor 2,6 mit zwei bis drei sauber gestoppten Brühgängen bestätigen (bis zum trockenen Kaffeebett). Ziel ist das Zielfenster, Geschmack zählt mit.
+- Den Faktor 2,7 mit zwei bis drei sauber gestoppten Brühgängen bestätigen (bis zum trockenen Kaffeebett). Ziel ist das Zielfenster, Geschmack zählt mit.
 - Weitere Messpunkte bei deutlich anderen Tageswerten sammeln (Durchlaufzeit und tatsächliche Einstellung), etwa unter Red Clix 44 oder über 52.
 - Idee für später: Öffnung zum allgemeinen Umrechner Comandante nach K-Ultra, unabhängig vom Adventskalender.
 
 ## Regel
 
-Rechenweg und Faktor (seit 07.12.2026: 2,6) sowie der Mengen-Zuschlag (seit 07.12.2026 vorläufig: 1 Klick je 1,5 g Abweichung von der Rezeptmenge) werden nur nach ausdrücklicher Entscheidung von Martin geändert.
+Rechenweg und Faktor (seit 11.12.2026: 2,7) sowie der Mengen-Zuschlag (seit 07.12.2026 vorläufig: 1 Klick je 1,5 g Abweichung von der Rezeptmenge) werden nur nach ausdrücklicher Entscheidung von Martin geändert.
