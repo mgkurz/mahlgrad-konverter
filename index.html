@@ -714,7 +714,7 @@ function heutigesTuerchen(datum) {
 // Vorgaben je Türchen, von Hand von der Türchenseite bei 19grams übertragen (nur Zahlen, kein Abruf).
 // redclix: Startwert Comandante Red Clix. kaffee, wasser: Rezept in g.
 // mitte: Ziel bei 0:45 in g für die Rezeptmenge, null heißt unbekannt (dann gilt das Grundschema).
-// Stand 12.12.2026, Werte von Martin bestätigt.
+// Stand 13.12.2026, Werte von Martin bestätigt.
 const TUERCHEN = {
   1:  { redclix: 47, kaffee: 16, wasser: 240, mitte: 150 },
   2:  { redclix: 48, kaffee: 16, wasser: 255, mitte: 150 },
@@ -727,7 +727,8 @@ const TUERCHEN = {
   9:  { redclix: 46, kaffee: 16, wasser: 240, mitte: 150 },
   10: { redclix: 49, kaffee: 16, wasser: 255, mitte: 150 },
   11: { redclix: 46, kaffee: 16, wasser: 255, mitte: 150 },
-  12: { redclix: 47, kaffee: 16, wasser: 240, mitte: 150 }
+  12: { redclix: 47, kaffee: 16, wasser: 240, mitte: 150 },
+  13: { redclix: 47, kaffee: 16, wasser: 255, mitte: 150 }
 };
 // Vorgabe für eine Türchennummer oder null
 function tuerchenVorgabe(tag) {
