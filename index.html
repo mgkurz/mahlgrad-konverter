@@ -349,12 +349,19 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <header class="kopf">
     <span class="marke">1Zpresso K-Ultra</span>
     <h1>Mahlgrad-Konverter</h1>
-    <p>Wert von der 19grams-Türchenseite eintippen, Einstellung ablesen.</p>
-    <p class="tuerchen" id="tuerchen" hidden><a id="tuerchen-link" href="https://19grams.coffee/" target="_blank" rel="noopener noreferrer">Heutiges Türchen bei 19grams öffnen</a></p>
+    <p>Türchen wählen oder Wert von der 19grams-Türchenseite eintippen, Einstellung ablesen.</p>
+    <p class="tuerchen" id="tuerchen" hidden><a id="tuerchen-link" href="https://19grams.coffee/" target="_blank" rel="noopener noreferrer">Türchen bei 19grams öffnen</a></p>
   </header>
 
   <main class="werkzeug" aria-label="Umrechnung">
     <form class="eingabe" id="eingabe-form" novalidate>
+      <div class="feld">
+        <label for="tuerchen-wahl">Türchen</label>
+        <div class="auswahl">
+          <select id="tuerchen-wahl" name="tuerchen" aria-describedby="tuerchen-vorgabe"></select>
+        </div>
+        <p class="hinweis ruhig" id="tuerchen-vorgabe" aria-live="polite" hidden></p>
+      </div>
       <div class="feld">
         <label for="muehle">Referenzmühle bei 19grams</label>
         <div class="auswahl">
@@ -440,7 +447,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <div class="neben">
     <section class="block" aria-labelledby="dosis-titel">
       <h2 id="dosis-titel">Rezept und Aufguss</h2>
-      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Voreingestellt ist das Grundrezept des Kalenders, 16 g auf 255 g. Aus deiner Kaffeemenge oben ergeben sich Wassermenge und Aufguss.</p>
+      <p>Kaffee- und Wassermenge stehen jeden Tag im Rezept auf der 19grams-Seite. Ist oben ein Türchen gewählt, stehen hier seine Mengen, sonst das Grundrezept des Kalenders, 16 g auf 255 g. Aus deiner Kaffeemenge oben ergeben sich Wassermenge und Aufguss.</p>
       <div class="dosis-felder">
         <div class="feld">
           <label for="dosis-kaffee">Kaffee laut Rezept (g)</label>
@@ -462,7 +469,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
           <li><span class="zeit">0:45</span><span>auffüllen bis <strong id="aufguss-mitte">150 g</strong></span></li>
           <li><span class="zeit">1:15</span><span>auffüllen bis <strong id="aufguss-ende">255 g</strong>, dann durchlaufen lassen</span></li>
         </ol>
-        <p class="hinweis ruhig">Zeiten und Aufteilung folgen dem Grundschema des Kalenders. Weicht das Tagesrezept davon ab, gilt das Tagesrezept.</p>
+        <p class="hinweis ruhig">Zeiten und Aufteilung folgen dem Grundschema des Kalenders. Ist ein Türchen gewählt, gilt sein Ziel bei 0:45. Weicht das Tagesrezept davon ab, gilt das Tagesrezept.</p>
       </div>
     </section>
 
@@ -498,6 +505,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
       <li><strong>Andere Menge.</strong> Weicht deine Kaffeemenge von der Rezeptmenge ab, rechnet der Konverter 1 Klick je 1,5 g Abweichung ein, gerundet. Mehr Kaffee heißt gröber, weniger feiner. Bei 16 g im Rezept sind das 4 Klicks feiner für 10 g, 3 Klicks gröber für 20 g, 6 Klicks für 25 g, 9 für 30 g und 13 für 35 g. 19grams selbst rät bei mehr Kaffee nur zu einer Spur gröber, bei weniger zu einer Spur feiner. Die Regel ist ein vorläufiger eigener Erfahrungswert aus einem einzelnen Brühgang mit 35 g.</li>
       <li><strong>Nullpunkt.</strong> Null ist die Stelle, an der die Kurbel beim Zudrehen Widerstand bekommt, nicht ganz fest zugedreht. Prüf einmal, ob der Zeiger dort auf 0 steht. Eine Abweichung fängt die Korrektur auf.</li>
       <li><strong>Größenordnung.</strong> Die Startwerte des Kalenders liegen meist zwischen 6.5 und 8. Höhere Zahl heißt gröber.</li>
+      <li><strong>Türchen-Vorgaben.</strong> Red-Clix-Startwert, Kaffee- und Wassermenge und das Ziel bei 0:45 sind je Türchen von Hand von der Türchenseite übertragen, meist am selben Tag. Tippfehler sind möglich, im Zweifel gilt die Türchenseite. Für Türchen ohne Vorgabe gibst du den Wert selbst ein.</li>
       <li><strong>So liest du den Wert bei 19grams ab.</strong> Auf der Türchen-Seite unter „Deine Mühle“ im Auswahlfeld „Comandante C40 mit Red Clix“ wählen, Klickzahl hier eintippen.</li>
       <li><strong>Schreibweise.</strong> 7.8 ist keine Dezimalzahl. Die Zahl vor dem Punkt ist die Ziffer auf dem Ring, die Zahl dahinter die Klicks danach. Eine Umdrehung hat 100 Klicks.</li>
     </ul>
@@ -549,7 +557,7 @@ select:focus-visible, input:focus-visible { outline-offset: 0; }
   <p>Der von mir, Martin Kurz, geschriebene Quelltext (HTML, CSS, JavaScript) und die Texte dieser Seite stehen unter der MIT-Lizenz. Du darfst sie nutzen, verändern und weitergeben, auch kommerziell. Bedingung ist, dass der Copyright-Vermerk und der Lizenztext erhalten bleiben. Den vollständigen Lizenztext findest du im Repository: <a href="https://github.com/mgkurz/mahlgrad-konverter/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
   <h3>Fremdinhalte</h3>
   <p>Die mitgelieferte Schrift IBM Plex (Sans und Mono) stammt von IBM und steht unter der <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Der Lizenztext liegt im Repository unter <a href="fonts/LICENSE.txt">fonts/LICENSE.txt</a>. Die Schrift ist nicht von der MIT-Lizenz erfasst.</p>
-  <p>Im Dezember 2026 verlinkt die Seite auf die Türchenseite des jeweiligen Tages bei 19grams. Das ist nur ein Link: Texte und Bilder von dort werden hier weder übernommen noch eingebettet. Übernommen sind nur Eckwerte des Grundrezepts als Voreinstellung, also Kaffee- und Wassermenge sowie Zeiten und Aufteilung der Aufgüsse, in eigenen Worten wiedergegeben. Die Inhalte der Türchenseiten gehören 19grams und sind nicht von der MIT-Lizenz erfasst. Für die Inhalte der verlinkten Seite ist allein 19grams verantwortlich. Die Adresse folgt einem beobachteten Muster, ändert 19grams sie, führt der Link ins Leere.</p>
+  <p>Im Dezember 2026 verlinkt die Seite auf die Türchenseite des jeweiligen Tages bei 19grams. Das ist nur ein Link: Texte und Bilder von dort werden hier weder übernommen noch eingebettet. Übernommen sind nur Eckwerte des Grundrezepts als Voreinstellung, also Kaffee- und Wassermenge sowie Zeiten und Aufteilung der Aufgüsse, in eigenen Worten wiedergegeben, dazu je Türchen der Red-Clix-Startwert, Kaffee- und Wassermenge und das Ziel bei 0:45, von Hand übertragen. Übernommen werden nur Zahlen, keine Texte. Die Inhalte der Türchenseiten gehören 19grams und sind nicht von der MIT-Lizenz erfasst. Für die Inhalte der verlinkten Seite ist allein 19grams verantwortlich. Die Adresse folgt einem beobachteten Muster, ändert 19grams sie, führt der Link ins Leere.</p>
   <h3>Marken</h3>
   <p>19grams, 1Zpresso, K-Ultra, Comandante, Red Clix, Varia, Baratza und Hario sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur beschreibend genannt, um die Mühlen und die Herkunft der Startwerte zu bezeichnen. Es besteht keine Verbindung zu den Inhabern, Logos werden nicht verwendet.</p>
   <h3>Herkunft der Werte</h3>
@@ -605,8 +613,9 @@ function passendeMuehlen(schluessel, wert) {
 const GRAMM_JE_ZUSCHLAGSKLICK = 1.5;
 const MENGE_MIN = 10;
 const MENGE_MAX = 35;
-// Grundschema des Kalenders: bei 0:45 auf 150 von 255 g Wasser auffüllen
-const ANTEIL_ZWISCHENZIEL = 150 / 255;
+// Grundschema des Kalenders: bei 0:45 auf 150 g je 16 g Kaffee auffüllen, unabhängig von der Wassermenge
+// (bei allen Türchen 1 bis 12 so, auch bei 240 und 270 g Wasser, von Martin am 12.12.2026 bestätigt)
+const ZWISCHENZIEL_JE_G_KAFFEE = 150 / 16;
 
 // Symmetrisch runden, Hälften weg von null (−0,5 ergibt −1). Gleitkomma-Schutz wie in runde.
 function rundeSymmetrisch(x) {
@@ -621,10 +630,12 @@ function mengenZuschlag(kaffeeRezept, meine) {
 // Auf 5 g runden, Hälften nach oben
 function rund5(x) { return runde(x / 5) * 5; }
 // Aufguss nach dem Grundschema: erst die doppelte Kaffeemenge, dann Zwischenziel, dann Endmenge.
-// Die Mitte wird aus der ungerundeten Endmenge gerechnet.
-function aufgussPlan(kaffee, wasser, meine) {
+// Ohne Vorgabe gilt für die Mitte das Grundschema (150 g je 16 g Kaffee).
+// Mit Vorgabe (mitteRezept: Ziel bei 0:45 für die Rezeptmenge) wird sie auf die eigene Menge hochgerechnet.
+function aufgussPlan(kaffee, wasser, meine, mitteRezept) {
   const endeRoh = meine * wasser / kaffee;
-  return { bloom: runde(2 * meine), mitte: rund5(endeRoh * ANTEIL_ZWISCHENZIEL), ende: rund5(endeRoh) };
+  const mitteRoh = typeof mitteRezept === "number" ? mitteRezept * meine / kaffee : meine * ZWISCHENZIEL_JE_G_KAFFEE;
+  return { bloom: runde(2 * meine), mitte: rund5(mitteRoh), ende: rund5(endeRoh) };
 }
 // Taste am Mengenfeld: nächste ganze Grammzahl in Tastenrichtung, geklemmt auf MENGE_MIN bis MENGE_MAX
 function mengeNachTaste(v, richtung) {
@@ -685,12 +696,47 @@ function grobProStufe(m) { return Math.round(K_JE_COMANDANTE * 0.5 * m.schritt /
 // Adresse der Türchenseite bei 19grams für ein Datum. Nur 1. bis 24. Dezember 2026, sonst null.
 // Beobachtetes Adressmuster, keine Zusage von 19grams. Dient nur als Linkziel, es wird nichts abgerufen oder übernommen.
 function tuerchenAdresse(datum) {
-  if (datum.getFullYear() !== 2026 || datum.getMonth() !== 11) return null;
-  const tag = datum.getDate();
-  if (tag > 24) return null;
+  return tuerchenAdresseTag(heutigesTuerchen(datum));
+}
+// Adresse für eine Türchennummer 1 bis 24, sonst null.
+function tuerchenAdresseTag(tag) {
+  if (!Number.isInteger(tag) || tag < 1 || tag > 24) return null;
   // Der 1. Dezember weicht bei 19grams vom Schema ab.
   if (tag === 1) return "https://19grams.coffee/pages/1-december";
   return "https://19grams.coffee/pages/advent-calendar-" + tag + "-dezember";
+}
+// Türchennummer für ein Datum: 1. bis 24. Dezember 2026, sonst null.
+function heutigesTuerchen(datum) {
+  if (datum.getFullYear() !== 2026 || datum.getMonth() !== 11) return null;
+  const tag = datum.getDate();
+  return tag <= 24 ? tag : null;
+}
+// Vorgaben je Türchen, von Hand von der Türchenseite bei 19grams übertragen (nur Zahlen, kein Abruf).
+// redclix: Startwert Comandante Red Clix. kaffee, wasser: Rezept in g.
+// mitte: Ziel bei 0:45 in g für die Rezeptmenge, null heißt unbekannt (dann gilt das Grundschema).
+// Stand 12.12.2026, Werte von Martin bestätigt.
+const TUERCHEN = {
+  1:  { redclix: 47, kaffee: 16, wasser: 240, mitte: 150 },
+  2:  { redclix: 48, kaffee: 16, wasser: 255, mitte: 150 },
+  3:  { redclix: 46, kaffee: 16, wasser: 255, mitte: 150 },
+  4:  { redclix: 50, kaffee: 16, wasser: 270, mitte: 150 },
+  5:  { redclix: 48, kaffee: 16, wasser: 270, mitte: 150 },
+  6:  { redclix: 52, kaffee: 16, wasser: 255, mitte: 150 },
+  7:  { redclix: 50, kaffee: 16, wasser: 255, mitte: 150 },
+  8:  { redclix: 48, kaffee: 16, wasser: 270, mitte: 150 },
+  9:  { redclix: 46, kaffee: 16, wasser: 240, mitte: 150 },
+  10: { redclix: 49, kaffee: 16, wasser: 255, mitte: 150 },
+  11: { redclix: 46, kaffee: 16, wasser: 255, mitte: 150 },
+  12: { redclix: 47, kaffee: 16, wasser: 240, mitte: 150 }
+};
+// Vorgabe für eine Türchennummer oder null
+function tuerchenVorgabe(tag) {
+  return Object.prototype.hasOwnProperty.call(TUERCHEN, tag) ? TUERCHEN[tag] : null;
+}
+// Kurzbeschreibung einer Vorgabe für die Zeile unter der Auswahl
+function vorgabeText(tag, v) {
+  return "Vorgabe Türchen " + tag + ": Red Clix " + v.redclix + ", " + mengeAnzeigen(v.kaffee) + " g Kaffee auf " +
+    mengeAnzeigen(v.wasser) + " g Wasser" + (typeof v.mitte === "number" ? ", bei 0:45 auf " + v.mitte + " g" : "") + ".";
 }
 // ===== REIN-ENDE =====
 
@@ -698,7 +744,8 @@ function tuerchenAdresse(datum) {
   const $ = function (id) { return document.getElementById(id); };
   const SPEICHER_SCHLUESSEL = "kultra-mahlgrad-v1";
 
-  const zustand = { muehle: "redclix", korrektur: 0 };
+  // tuerchen: gewähltes Türchen mit Vorgabe oder null (eigene Werte). Wird nicht gespeichert.
+  const zustand = { muehle: "redclix", korrektur: 0, tuerchen: null };
 
   // ---------- Speicher im Browser: Mühle, Wert und Korrektur (nur localStorage, nur dieses Gerät) ----------
   const TEXTE = {
@@ -925,6 +972,7 @@ function tuerchenAdresse(datum) {
   }
   // Mühle wechseln und den eingetippten Wert behalten (anders als die Auswahlliste, die den Beispielwert setzt).
   function muehleUmstellen(schluessel) {
+    tuerchenLoesen();
     zustand.muehle = schluessel;
     $("muehle").value = schluessel;
     rechnenUndZeigen();
@@ -950,6 +998,7 @@ function tuerchenAdresse(datum) {
     });
   }
   function schritt(richtung) {
+    tuerchenLoesen();
     const m = MUEHLEN[zustand.muehle];
     const v = zahlLesen($("wert").value);
     const neu = v === null ? m.beispiel : wertSchritt(m, v, richtung);
@@ -997,7 +1046,8 @@ function tuerchenAdresse(datum) {
       $("aufguss").hidden = true;
       return;
     }
-    const plan = aufgussPlan(e.kaffee, e.wasser, e.menge);
+    const vorgabe = zustand.tuerchen === null ? null : tuerchenVorgabe(zustand.tuerchen);
+    const plan = aufgussPlan(e.kaffee, e.wasser, e.menge, vorgabe ? vorgabe.mitte : null);
     $("dosis-ergebnis").textContent = plan.ende + " g";
     $("dosis-verhaeltnis").textContent = verhaeltnis(e.kaffee, e.wasser);
     $("aufguss-menge").textContent = mengeAnzeigen(e.menge);
@@ -1020,6 +1070,60 @@ function tuerchenAdresse(datum) {
     mengeGeaendert();
   }
 
+  // ---------- Türchen-Vorgaben ----------
+  function tuerchenListe() {
+    const sel = $("tuerchen-wahl");
+    const eigen = document.createElement("option");
+    eigen.value = "";
+    eigen.textContent = "Eigene Werte";
+    sel.appendChild(eigen);
+    for (let tag = 1; tag <= 24; tag++) {
+      const o = document.createElement("option");
+      const hat = tuerchenVorgabe(tag) !== null;
+      o.value = String(tag);
+      o.textContent = "Türchen " + tag + (hat ? "" : " (noch offen)");
+      o.disabled = !hat;
+      sel.appendChild(o);
+    }
+  }
+  // Zeile unter der Auswahl: Vorgabe des gewählten Türchens oder Hinweis, dass für heute noch nichts eingetragen ist
+  function vorgabeZeigen() {
+    const zeile = $("tuerchen-vorgabe");
+    const heute = heutigesTuerchen(new Date());
+    if (zustand.tuerchen !== null) {
+      zeile.textContent = vorgabeText(zustand.tuerchen, tuerchenVorgabe(zustand.tuerchen));
+      zeile.hidden = false;
+    } else if (heute !== null && tuerchenVorgabe(heute) === null) {
+      zeile.textContent = "Für heute ist noch keine Vorgabe eingetragen. Gib den Wert von der Türchenseite selbst ein.";
+      zeile.hidden = false;
+    } else zeile.hidden = true;
+  }
+  // Türchen wählen: Mühle, Wert und Rezept aus der Vorgabe setzen. Die Korrektur bleibt.
+  function tuerchenWaehlen(tag) {
+    const v = tuerchenVorgabe(tag);
+    if (!v) return;
+    zustand.tuerchen = tag;
+    zustand.muehle = "redclix";
+    $("muehle").value = "redclix";
+    $("wert").value = wertAnzeigen(MUEHLEN.redclix, v.redclix);
+    $("dosis-kaffee").value = mengeAnzeigen(v.kaffee);
+    $("dosis-wasser").value = mengeAnzeigen(v.wasser);
+    $("dosis-meine").value = mengeAnzeigen(v.kaffee);
+    $("tuerchen-wahl").value = String(tag);
+    vorgabeZeigen();
+    tuerchenLinkZeigen();
+    mengeGeaendert();
+    merkenSchreiben();
+  }
+  // Von Hand geändert: Auswahl auf „Eigene Werte“, die Felder bleiben wie sie sind
+  function tuerchenLoesen() {
+    if (zustand.tuerchen === null) return;
+    zustand.tuerchen = null;
+    $("tuerchen-wahl").value = "";
+    vorgabeZeigen();
+    tuerchenLinkZeigen();
+  }
+
   // ---------- Rechtstexte: Escape schließt das offene Overlay (Ergänzung zum Zurück-Link) ----------
   const RECHTSTEXTE = ["impressum", "datenschutz", "nutzung"];
   document.addEventListener("keydown", function (e) {
@@ -1033,6 +1137,7 @@ function tuerchenAdresse(datum) {
 
   // ---------- Start ----------
   muehlenListe();
+  tuerchenListe();
   ringAufbauen();
   const gemerkt = merkenLesen();
   if (gemerkt && typeof gemerkt.muehle === "string" && Object.prototype.hasOwnProperty.call(MUEHLEN, gemerkt.muehle) && typeof gemerkt.wert === "string") {
@@ -1049,14 +1154,20 @@ function tuerchenAdresse(datum) {
   status(speicherVerfuegbar() ? "gespeichert" : "unmoeglich");
 
   $("eingabe-form").addEventListener("submit", function (e) { e.preventDefault(); $("wert").blur(); });
+  $("tuerchen-wahl").addEventListener("change", function () {
+    const wahl = $("tuerchen-wahl").value;
+    if (wahl === "") tuerchenLoesen();
+    else tuerchenWaehlen(Number(wahl));
+  });
   $("muehle").addEventListener("change", function () {
+    tuerchenLoesen();
     zustand.muehle = $("muehle").value;
     const m = MUEHLEN[zustand.muehle];
     $("wert").value = wertAnzeigen(m, m.beispiel);
     rechnenUndZeigen();
     merkenSchreiben();
   });
-  $("wert").addEventListener("input", function () { rechnenUndZeigen(); merkenSchreiben(); });
+  $("wert").addEventListener("input", function () { tuerchenLoesen(); rechnenUndZeigen(); merkenSchreiben(); });
   $("wert-minus").addEventListener("click", function () { schritt(-1); });
   $("wert-plus").addEventListener("click", function () { schritt(1); });
 
@@ -1066,26 +1177,34 @@ function tuerchenAdresse(datum) {
   $("korr-grob3").addEventListener("click", function () { korrekturAendern(3); });
   $("korr-reset").addEventListener("click", resetKlick);
 
-  ["dosis-kaffee", "dosis-wasser", "dosis-meine"].forEach(function (id) { $(id).addEventListener("input", mengeGeaendert); });
+  // Rezept von Hand geändert: Türchen-Vorgabe gilt nicht mehr. Die eigene Kaffeemenge lässt das Türchen stehen.
+  ["dosis-kaffee", "dosis-wasser"].forEach(function (id) {
+    $(id).addEventListener("input", function () { tuerchenLoesen(); mengeGeaendert(); });
+  });
+  $("dosis-meine").addEventListener("input", mengeGeaendert);
   $("menge-minus").addEventListener("click", function () { mengeTaste(-1); });
   $("menge-plus").addEventListener("click", function () { mengeTaste(1); });
   $("menge-schnell").querySelectorAll("button").forEach(function (b) {
     b.addEventListener("click", function () { $("dosis-meine").value = b.dataset.gramm; mengeGeaendert(); });
   });
 
-  // ---------- Link zum heutigen Türchen: nur ein Link, die Seite ruft bei 19grams nichts ab ----------
+  // ---------- Link zum gewählten oder heutigen Türchen: nur ein Link, die Seite ruft bei 19grams nichts ab ----------
   function tuerchenLinkZeigen() {
-    const heute = new Date();
-    const adresse = tuerchenAdresse(heute);
+    const tag = zustand.tuerchen !== null ? zustand.tuerchen : heutigesTuerchen(new Date());
+    const adresse = tuerchenAdresseTag(tag);
+    $("tuerchen").hidden = !adresse;
     if (!adresse) return;
     $("tuerchen-link").href = adresse;
-    $("tuerchen-link").textContent = "Türchen " + heute.getDate() + " bei 19grams öffnen";
-    $("tuerchen").hidden = false;
+    $("tuerchen-link").textContent = "Türchen " + tag + " bei 19grams öffnen";
   }
 
   korrekturZeigen();
   dosisRechnen();
   tuerchenLinkZeigen();
+  vorgabeZeigen();
+  // Gibt es für heute eine Vorgabe, wird sie gewählt. Das überschreibt den gemerkten Wert, die Korrektur bleibt.
+  const heutigesT = heutigesTuerchen(new Date());
+  if (heutigesT !== null && tuerchenVorgabe(heutigesT)) tuerchenWaehlen(heutigesT);
 })();
 </script>
 

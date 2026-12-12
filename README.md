@@ -6,13 +6,14 @@ Live-Version: <https://mgkurz.github.io/mahlgrad-konverter/>
 
 ## Was es tut
 
-- Du tippst den Wert deiner Referenzmühle von der 19grams-Türchenseite ein. Unterstützt sind Comandante mit Red Clix (empfohlen), Comandante C40 MK4, Varia VS3 Gen 2, Baratza Encore ESP und Hario Mini-Slim+.
+- Du wählst ein Türchen. Für Türchen mit hinterlegter Vorgabe setzt die Seite Red-Clix-Wert, Kaffee- und Wassermenge und das Ziel bei 0:45. Im Dezember 2026 ist beim Öffnen das heutige Türchen gewählt, wenn es dafür eine Vorgabe gibt. Änderst du Mühle, Wert oder Rezept von Hand, springt die Auswahl auf „Eigene Werte“. Die eigene Kaffeemenge lässt die Auswahl stehen.
+- Ohne Vorgabe tippst du den Wert deiner Referenzmühle von der 19grams-Türchenseite ein. Unterstützt sind Comandante mit Red Clix (empfohlen), Comandante C40 MK4, Varia VS3 Gen 2, Baratza Encore ESP und Hario Mini-Slim+.
 - Die Seite zeigt die K-Ultra-Einstellung in der Schreibweise Zahl.Klick. Beispiel: 7.8 heißt Ring auf 7 plus 8 Klicks, 100 Klicks je Umdrehung. Dazu gibt es einen Streubereich.
 - Passt der eingetippte Wert nicht zur gewählten Mühle, aber zu einer anderen (etwa 24 bei Red Clix statt bei der C40), bietet die Seite das Umstellen an und schwächt das Ergebnis solange ab.
 - Du wählst deine Kaffeemenge (Schritt 1 g, Tasten von 10 bis 35 g, Schnelltasten 16, 19 und 34 g). Weicht sie von der Rezeptmenge ab, rechnet die Seite einen Mengen-Zuschlag in den Mahlgrad ein und weist ihn aus. Die Menge wird nicht gespeichert, jeder Besuch startet bei der Rezeptmenge.
 - Nach dem Brühen trägst du eine persönliche Korrektur in Klicks ein. Zielzeit für die Durchlaufzeit: 2:30 bis 3:15 Minuten. Die Korrektur gilt für alle Mengen, geeicht wird am besten mit der Rezeptmenge.
 - Der Block „Rezept und Aufguss“ nimmt Kaffee- und Wassermenge aus dem Tagesrezept (voreingestellt das Grundrezept des Kalenders, 16 g auf 255 g) und liefert für deine Menge die Wassermenge und einen Aufguss-Plan mit drei Schritten nach dem Grundschema des Kalenders.
-- Im Dezember 2026 steht im Kopf ein Link zur Türchenseite des Tages bei 19grams. Die Seite ruft dort nichts ab, der Link wird erst beim Anklicken geöffnet.
+- Im Dezember 2026 steht im Kopf ein Link zur Türchenseite des gewählten Türchens, sonst des heutigen, bei 19grams. Die Seite ruft dort nichts ab, der Link wird erst beim Anklicken geöffnet.
 - Nur Filter, kein Espresso.
 
 ## Rechenweg
@@ -37,11 +38,15 @@ Der Aufguss-Plan folgt dem Grundschema des Kalenders, alle Wassermengen auf 5 g 
 ```
 Endmenge  = meine Menge × Wasser / Kaffee (laut Rezept)
 0:00  doppelte Kaffeemenge aufgießen
-0:45  auffüllen bis Endmenge × 150 / 255
+0:45  auffüllen bis meine Menge × 150 / 16 (150 g je 16 g Kaffee, unabhängig von der Wassermenge)
 1:15  auffüllen bis Endmenge
 ```
 
 Die Rechenfunktionen stehen in `index.html` gebündelt zwischen den Markern `REIN-START` und `REIN-ENDE`.
+
+## Türchen-Vorgaben
+
+Die Vorgaben stehen in der Tabelle `TUERCHEN` im Rein-Bereich von `index.html`: je Türchen Red-Clix-Startwert, Kaffee- und Wassermenge und das Ziel bei 0:45 (`mitte`, `null` heißt unbekannt, dann gilt das Grundschema von 150 g je 16 g Kaffee). Martin überträgt die Zahlen von Hand von der Türchenseite, meist am selben Tag, Claude trägt sie ein, committet und pusht. Format im Chat: „T13: RC 48, 16/255, 150“. Es gibt keinen automatischen Abruf bei 19grams: Die Seite drosselt, ein Abruf aus dem Browser würde die IP-Adresse an 19grams übertragen, und das Auslesen bräche beim nächsten Umbau der Türchenseite. Übernommen werden nur Zahlen, keine Texte.
 
 ## Herkunft der Werte
 
