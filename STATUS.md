@@ -1,6 +1,6 @@
 # Status
 
-**Wiedereinstieg (12.12.2026):** Es gelten Faktor 2,6 (seit 12.12.2026, vom 11.12. bis 12.12. galt 2,7) und Mengen-Zuschlag 1 Klick je 1,5 g (seit 07.12.2026). Die Brühgänge mit Türchen 11 lagen mit 61 und 65 Klicks im Zielfenster (Befunde vom 11.12.), mit 2,7 ergibt der Konverter dort 62. Türchen 12 lief mit 63 Klicks auf 240 g in 2:28, Türchen 10 mit 66 auf versehentlich 277 g in 3:15, beide schmeckten gut. Türchen 10 mit 255 g lief dann 3:58, Filter zugesetzt, kein Grund für eine Änderung am Faktor. Türchen 12 zweimal mit 63: 2:28 und 2:15, die Streuung liegt bei rund 10 bis 15 Sekunden (4 bis 5 Klicks). Der Zuschlag ist weiter unbestätigt. 19grams führt die K-Ultra jetzt mit eigenem Startwert, der liegt 12 bis 14 Klicks gröber als der Konverter und lief im Test zu schnell durch. Türchen-Auswahl mit Vorgaben für Türchen 1 bis 12 ist seit 12.12. live, neue Türchen trägt Martin per Chat nach („T13: RC 48, 16/255, 150“). Nächster Schritt: Türchen 12 mit 59 Klicks brühen, klären, warum der Konverter bei Red Clix 46 bei Martin 61 statt 60 zeigt, dann einen Brühgang bei einem Tageswert unter Red Clix 44 oder über 54, um die Steigung zu prüfen. Stopppunkt ist das trockene Kaffeebett. Offen: Entscheidung zur Postanschrift im Impressum.
+**Wiedereinstieg (13.12.2026):** Brühgänge mit Türchen 12 (59 Klicks, 240 g) und Türchen 13 (61 Klicks, Konverterwert) auswerten und als Befunde eintragen, neue Türchen-Vorgaben ab 14 nachtragen. Offen: Entscheidung zur Postanschrift im Impressum.
 
 ## Stand
 
@@ -67,7 +67,7 @@ Seit 12.12.2026: Türchen-Auswahl im Formular. Je Türchen setzt der Konverter R
 
 ## Offen
 
-- Türchen 10: wieder 66 Klicks und 255 g, aber mit wenig Bewegung im Kaffeebett gegossen (mittig, niedrig, nicht auf das Papier, nicht rühren). Erst wenn er dann noch deutlich über 3:15 liegt, auf 70. Endmenge, Übergang in Tropfen und trockenes Kaffeebett notieren.
+- Türchen 13 (Red Clix 47, 16 g auf 255 g) mit 61 Klicks, ruhig gegossen. Gleicher Tageswert wie Türchen 12, aber 255 statt 240 g: zeigt, ob die Wassermenge die Zeit merklich verschiebt. Endmenge, Übergang in Tropfen und trockenes Kaffeebett notieren.
 - Türchen-Vorgaben ab Türchen 14 täglich nachtragen. Bei Türchen 11 klären, warum der Konverter bei Martin 61 statt 60 zeigt (Korrektur oder Menge).
 - Steigung prüfen: ein Brühgang bei einem Tageswert unter Red Clix 44 oder über 54. Erst dort unterscheiden sich reiner Faktor und das Modell Anker plus Steigung (0,75 je Red-Clix-Klick) messbar. Ein Wechsel des Rechenwegs braucht Martins Entscheidung.
 - Streuung messen: derselbe Kaffee zweimal mit derselben Einstellung. Erster Messpunkt am 12.12. (Türchen 12): 13 Sekunden. Ein weiteres Paar würde die Größe absichern.
